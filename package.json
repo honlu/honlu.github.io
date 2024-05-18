@@ -1,0 +1,16 @@
+{
+  "name": "honlu.github.io",
+  "version": "1.0.0",
+  "description": "我的博客仓库",
+  "main": "index.js",
+  "repository": "git@github.com:honlu/honlu.github.io.git",
+  "author": "andelu <andelu1996@163.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "vuepress": "^1.9.10"
+  },
+  "scripts": {
+    "docs:dev": "vuepress dev docs",
+    "docs:build": "vuepress build docs"
+  }
+}
