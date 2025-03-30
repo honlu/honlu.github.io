@@ -3,14 +3,30 @@
   "version": "1.0.0",
   "description": "我的博客仓库",
   "main": "index.js",
-  "repository": "git@github.com:honlu/honlu.github.io.git",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/honlu/honlu.github.io.git"
+  },
   "author": "andelu <andelu1996@163.com>",
   "license": "MIT",
   "devDependencies": {
-    "vuepress": "^1.9.10"
+    "vuepress": "^1.9.10",
+    "vuepress-plugin-auto-sidebar": "^2.3.2"
   },
   "scripts": {
     "docs:dev": "vuepress dev docs",
-    "docs:build": "vuepress build docs"
+    "docs:build": "vuepress build docs",
+    "deploy": "bash deploy.sh"
+  },
+  "bugs": {
+    "url": "https://github.com/honlu/honlu.github.io/issues"
+  },
+  "homepage": "https://github.com/honlu/honlu.github.io#readme",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "dependencies": {
+    "watchman": "^1.0.0"
   }
 }
