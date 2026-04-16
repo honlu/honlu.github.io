@@ -1,11 +1,17 @@
 :root {
   --vp-c-brand-1: #3b9;
   --vp-c-brand-2: #428bca;
-  --vp-c-bg: #1a1a1a;
-  --vp-c-bg-soft: #242424;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-soft: #f5f5f5;
 }
 
 .dark {
   --vp-c-bg: #1a1a1a;
   --vp-c-bg-soft: #242424;
+  --vp-c-text-1: #e0e0e0;
+  --vp-c-text-2: #b0b0b0;
+}
+
+.vp-doc h1, .vp-doc h2, .vp-doc h3 {
+  font-weight: 600;
 }
