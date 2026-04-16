@@ -23,9 +23,9 @@ export default defineConfig({
         {
           text: 'Algorithms',
           items: [
-            { text: '代码随想录', link: '/algorithms/code_caprice/' },
-            { text: 'CodeTop', link: '/algorithms/code_top/' },
-            { text: '高频算法', link: '/algorithms/high_frequency/' }
+            { text: '代码随想录', link: '/notes/algorithms/code_caprice/' },
+            { text: 'CodeTop', link: '/notes/algorithms/code_top/' },
+            { text: '高频算法', link: '/notes/algorithms/high_frequency/' }
           ]
         },
         {

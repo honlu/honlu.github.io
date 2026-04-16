@@ -10,7 +10,7 @@ title: Notes
 
 ## 系列
 
-- [Algorithms](/algorithms/) - 算法相关笔记
+- [Algorithms](/notes/algorithms/) - 算法相关笔记
 - [Golang](/notes/golang/) - Go语言相关笔记
 - [Database](/notes/database/) - 数据库相关笔记
 - [Network](/notes/network/) - 计算机网络相关笔记
