@@ -33,7 +33,9 @@
       "Bash(curl -s http://localhost:4173/algorithms/code_caprice/)",
       "Bash(curl -s http://localhost:4173/algorithms/code_caprice/LC27/)",
       "Bash(curl -s http://localhost:4173/algorithms/)",
-      "Bash(curl -s -I http://localhost:4173/algorithms/code_caprice/)"
+      "Bash(curl -s -I http://localhost:4173/algorithms/code_caprice/)",
+      "Bash(curl -s \"https://api.github.com/users/honlu/repos?sort=updated&per_page=20\")",
+      "Bash(python3 -c ':*)"
     ]
   }
 }

@@ -24,10 +24,16 @@ features:
 
 ## 我的项目
 
-- [Go算法-Labuladong算法小抄必要Go版](https://github.com/honlu/GoLabuladongAlgorithm)
-- [Go常见八股文](https://github.com/honlu/Go-Interview) - 基础，并发，mysql，网络，redis
-- [Go闲散代码](https://github.com/honlu/GoDailyCode) - 代码随想录，Leetcode, 设计模式等
-- [Go实用技巧](https://github.com/honlu/go-practical-tips) - 翻译自func25大佬的英文项目
+- [Go-Interview](https://github.com/honlu/Go-Interview) ⭐69 - Go常见面试八股文 | 基础 | 并发常考题｜Mysql｜网络｜操作系统｜Redis
+- [GoLabuladongAlgorithm](https://github.com/honlu/GoLabuladongAlgorithm) ⭐22 - Go算法|数据结构|Go语言版Labuladong算法小抄
+- [GoDailyCode](https://github.com/honlu/GoDailyCode) ⭐5 - Go版代码随想录 | 设计模式 | 数据结构和算法 | 刷LeetCode
+- [arch-exam-prep](https://github.com/honlu/arch-exam-prep) ⭐7 - 系统架构设计师（软考高级）考试备考 SKILL
+- [claude-code-go](https://github.com/honlu/claude-code-go) ⭐3 - 参考TS版Claude code 实现Go版
+- [mediago](https://github.com/honlu/mediago) - 跨平台视频提取工具：支持抖音、快手、TikTok、B站视频下载
+- [Douyin_TikTok_Download_API](https://github.com/honlu/Douyin_TikTok_Download_API) - 抖音、快手、TikTok、Bilibili数据爬取工具
+- [nuwa-skill](https://github.com/honlu/nuwa-skill) - 蒸馏任何人的思维方式——心智模型、决策启发式
+- [mempalace](https://github.com/honlu/mempalace) - AI memory system
+- [picoclaw](https://github.com/honlu/picoclaw) - Tiny, Fast, Deployable anywhere 自动化工具
 
 ## 参考
 
