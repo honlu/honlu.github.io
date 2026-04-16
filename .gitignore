@@ -3,3 +3,5 @@ deploy.sh
 package-lock.json
 package.json
 yarn.lock
+.vitepress/cache/
+.vitepress/dist/
