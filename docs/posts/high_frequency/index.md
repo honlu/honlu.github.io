@@ -1,8 +1,8 @@
 ---
-layout: page
-title: 高频算法
+title: 面试高频算法真题
+date: 2024-01-01
+category: high_frequency
+tags: [高频算法]
 ---
 
-# 高频算法
-
-面试高频算法真题系列笔记。
+# 面试高频算法真题

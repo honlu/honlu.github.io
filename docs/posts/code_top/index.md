@@ -1,8 +1,8 @@
 ---
-layout: page
-title: CodeTop
+title: CodeTop经典题
+date: 2024-01-01
+category: code_top
+tags: [CodeTop]
 ---
 
-# CodeTop
-
-CodeTop 高频算法系列笔记。
+# CodeTop经典题
