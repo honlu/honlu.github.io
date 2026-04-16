@@ -9,11 +9,8 @@ hero:
       text: 关于我
       link: /about
     - theme: alt
-      text: 博客
-      link: /blog
-    - theme: alt
       text: 笔记
-      link: /docs/go
+      link: /notes/golang
 
 features:
   - title: 交流

@@ -12,60 +12,53 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        text: '博客',
-        link: '/blog/',
-        activeMatch: '/blog/'
-      },
-      {
         text: '笔记',
-        link: '/docs/',
-        activeMatch: '/docs/'
+        link: '/notes/',
+        activeMatch: '/notes/'
       },
       { text: '关于', link: '/about' }
     ],
     sidebar: {
-      '/blog/': [
+      '/notes/': [
         {
-          text: '算法',
+          text: 'Algorithms',
           items: [
-            { text: '代码随想录', link: '/blog/code_caprice/' },
-            { text: 'CodeTop', link: '/blog/code_top/' },
-            { text: '高频算法', link: '/blog/high_frequency/' }
-          ]
-        }
-      ],
-      '/docs/': [
-        {
-          text: 'Go',
-          items: [
-            { text: 'Go笔记', link: '/docs/go/' },
-            { text: '并发', link: '/docs/go/并发' },
-            { text: '高级', link: '/docs/go/高级' },
-            { text: 'runtime', link: '/docs/go/runtime' }
+            { text: '代码随想录', link: '/algorithms/code_caprice/' },
+            { text: 'CodeTop', link: '/algorithms/code_top/' },
+            { text: '高频算法', link: '/algorithms/high_frequency/' }
           ]
         },
         {
-          text: '数据库',
+          text: 'Golang',
           items: [
-            { text: 'DB', link: '/docs/db/' }
+            { text: 'Go笔记', link: '/notes/golang/' },
+            { text: '并发', link: '/notes/golang/concurrency' },
+            { text: '高级', link: '/notes/golang/advanced' },
+            { text: 'runtime', link: '/notes/golang/runtime' }
           ]
         },
         {
-          text: '网络',
+          text: 'Database',
           items: [
-            { text: 'Network', link: '/docs/network/' }
+            { text: 'DB', link: '/notes/database/' }
           ]
         },
         {
-          text: '操作系统',
+          text: 'Network',
           items: [
-            { text: 'OS', link: '/docs/os/' }
+            { text: 'Network', link: '/notes/network/' }
           ]
         },
         {
-          text: '系统设计',
+          text: 'OS',
           items: [
-            { text: 'System Design', link: '/docs/system_design/' }
+            { text: 'OS', link: '/notes/os/' }
+          ]
+        },
+        {
+          text: 'System Design',
+          items: [
+            { text: 'System Design', link: '/notes/system-design/' }
           ]
         }
       ]
