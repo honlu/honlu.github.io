@@ -22,7 +22,10 @@
       "Bash(npm ls:*)",
       "Bash(pkill -f \"vitepress preview\")",
       "Bash(find docs:*)",
-      "Bash(ls:*)"
+      "Bash(ls:*)",
+      "Bash(pkill -f \"vitepress\")",
+      "Bash(curl -s http://localhost:4173/notes/)",
+      "Bash(wc:*)"
     ]
   }
 }

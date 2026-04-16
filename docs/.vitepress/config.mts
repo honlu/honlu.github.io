@@ -32,9 +32,9 @@ export default defineConfig({
           text: 'Golang',
           items: [
             { text: 'Go笔记', link: '/notes/golang/' },
-            { text: '并发', link: '/notes/golang/concurrency' },
-            { text: '高级', link: '/notes/golang/advanced' },
-            { text: 'runtime', link: '/notes/golang/runtime' }
+            { text: '并发', link: '/notes/golang/concurrency/' },
+            { text: '高级', link: '/notes/golang/advanced/' },
+            { text: 'runtime', link: '/notes/golang/runtime/' }
           ]
         },
         {
