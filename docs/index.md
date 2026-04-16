@@ -32,16 +32,11 @@ features:
 - [claude-code-go](https://github.com/honlu/claude-code-go) ⭐3 - 参考TS版Claude code 实现Go版
 - [go-dev-hub](https://github.com/honlu/go-dev-hub) - DevHub 博客与题库统一平台
 - [GoPractice](https://github.com/honlu/GoPractice) - Go实践
-- [go-architect-awesome](https://github.com/honlu/go-architect-awesome) - Go后端架构师技术图谱
 - [reflector](https://github.com/honlu/reflector) - AI辅助生成IOS补光灯代码
 
 ### Forked & Contributed
 - [go-practical-tips](https://github.com/honlu/go-practical-tips) ⭐2 - Go实用技巧中文版
-- [mediago](https://github.com/honlu/mediago) - 跨平台视频下载工具
-- [handy-ollama](https://github.com/honlu/handy-ollama) - 动手学Ollama，CPU玩转大模型部署
-- [context-keeper](https://github.com/honlu/context-keeper) - AI记忆管理与智能上下文感知平台
-- [coolGuard](https://github.com/honlu/coolGuard) - 基于LiteFlow规则引擎的风控决策系统
-- [eino](https://github.com/honlu/eino) - Go语言LLM/AI应用开发框架
+- [llm-universe](https://github.com/honlu/llm-universe) - 面向小白开发者的大模型应用开发教程
 
 ## 参考
 
