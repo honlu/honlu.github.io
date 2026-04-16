@@ -25,7 +25,13 @@
       "Bash(ls:*)",
       "Bash(pkill -f \"vitepress\")",
       "Bash(curl -s http://localhost:4173/notes/)",
-      "Bash(wc:*)"
+      "Bash(wc:*)",
+      "Bash(curl -s http://localhost:4173/about.html)",
+      "Bash(curl -s http://localhost:4173/)",
+      "Bash(curl -s http://localhost:4173/about)",
+      "Bash(curl -s http://localhost:4173/notes/golang/)",
+      "Bash(curl -s http://localhost:4173/algorithms/code_caprice/)",
+      "Bash(curl -s http://localhost:4173/algorithms/code_caprice/LC27/)"
     ]
   }
 }

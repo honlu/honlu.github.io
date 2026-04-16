@@ -1,0 +1,1 @@
+import{_ as l,o as e,c as i,ag as t}from"./chunks/framework.DXGyWiRo.js";const _=JSON.parse('{"title":"关于","description":"","frontmatter":{"title":"关于"},"headers":[],"relativePath":"about.md","filePath":"about.md"}'),o={name:"about.md"};function r(n,a,s,d,h,u){return e(),i("div",null,[...a[0]||(a[0]=[t("",8)])])}const p=l(o,[["render",r]]);export{_ as __pageData,p as default};

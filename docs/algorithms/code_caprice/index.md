@@ -1,5 +1,4 @@
 ---
-layout: page
 title: 代码随想录
 ---
 
