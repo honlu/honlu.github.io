@@ -5,10 +5,14 @@ export default defineConfig({
   description: 'Andelu的空间,记录学习的点点滴滴,分享技术的快乐.',
   srcDir: '.',
   head: [
-    ['link', { rel: 'icon', href: '/assets/img/star.png' }],
+    ['link', { rel: 'icon', href: 'https://avatars.githubusercontent.com/u/28820135' }],
   ],
   themeConfig: {
-    logo: '/assets/img/logo.png',
+    logo: 'https://avatars.githubusercontent.com/u/28820135',
+    aside: {
+      level: 2,
+      label: '目录'
+    },
     nav: [
       { text: '首页', link: '/' },
       {
