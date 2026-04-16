@@ -20,7 +20,9 @@
       "Bash(git fsck:*)",
       "Bash(git log:*)",
       "Bash(npm ls:*)",
-      "Bash(pkill -f \"vitepress preview\")"
+      "Bash(pkill -f \"vitepress preview\")",
+      "Bash(find docs:*)",
+      "Bash(ls:*)"
     ]
   }
 }
