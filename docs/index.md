@@ -9,10 +9,10 @@ hero:
       text: 关于我
       link: /about
     - theme: alt
-      text: 算法 Posts
-      link: /posts
+      text: 博客
+      link: /博客
     - theme: alt
-      text: 笔记 Docs
+      text: 笔记
       link: /docs/go
 
 features:

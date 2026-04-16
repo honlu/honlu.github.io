@@ -12,25 +12,25 @@ export default defineConfig({
     nav: [
       { text: '首页', link: '/' },
       {
-        text: 'Posts',
-        link: '/posts/',
-        activeMatch: '/posts/'
+        text: '博客',
+        link: '/博客/',
+        activeMatch: '/博客/'
       },
       {
-        text: 'Docs',
+        text: '笔记',
         link: '/docs/',
         activeMatch: '/docs/'
       },
       { text: '关于', link: '/about' }
     ],
     sidebar: {
-      '/posts/': [
+      '/博客/': [
         {
           text: '算法',
           items: [
-            { text: '代码随想录', link: '/posts/code_caprice/' },
-            { text: 'CodeTop', link: '/posts/code_top/' },
-            { text: '高频算法', link: '/posts/high_frequency/' }
+            { text: '代码随想录', link: '/博客/code_caprice/' },
+            { text: 'CodeTop', link: '/博客/code_top/' },
+            { text: '高频算法', link: '/博客/high_frequency/' }
           ]
         }
       ],
