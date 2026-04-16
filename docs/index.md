@@ -24,16 +24,24 @@ features:
 
 ## 我的项目
 
+### 原创项目
 - [Go-Interview](https://github.com/honlu/Go-Interview) ⭐69 - Go常见面试八股文 | 基础 | 并发常考题｜Mysql｜网络｜操作系统｜Redis
 - [GoLabuladongAlgorithm](https://github.com/honlu/GoLabuladongAlgorithm) ⭐22 - Go算法|数据结构|Go语言版Labuladong算法小抄
 - [GoDailyCode](https://github.com/honlu/GoDailyCode) ⭐5 - Go版代码随想录 | 设计模式 | 数据结构和算法 | 刷LeetCode
-- [arch-exam-prep](https://github.com/honlu/arch-exam-prep) ⭐7 - 系统架构设计师（软考高级）考试备考 SKILL
+- [arch-exam-prep](https://github.com/honlu/arch-exam-prep) ⭐7 - 系统架构设计师（软考高级）考试备考
 - [claude-code-go](https://github.com/honlu/claude-code-go) ⭐3 - 参考TS版Claude code 实现Go版
-- [mediago](https://github.com/honlu/mediago) - 跨平台视频提取工具：支持抖音、快手、TikTok、B站视频下载
-- [Douyin_TikTok_Download_API](https://github.com/honlu/Douyin_TikTok_Download_API) - 抖音、快手、TikTok、Bilibili数据爬取工具
-- [nuwa-skill](https://github.com/honlu/nuwa-skill) - 蒸馏任何人的思维方式——心智模型、决策启发式
-- [mempalace](https://github.com/honlu/mempalace) - AI memory system
-- [picoclaw](https://github.com/honlu/picoclaw) - Tiny, Fast, Deployable anywhere 自动化工具
+- [go-dev-hub](https://github.com/honlu/go-dev-hub) - DevHub 博客与题库统一平台
+- [GoPractice](https://github.com/honlu/GoPractice) - Go实践
+- [go-architect-awesome](https://github.com/honlu/go-architect-awesome) - Go后端架构师技术图谱
+- [reflector](https://github.com/honlu/reflector) - AI辅助生成IOS补光灯代码
+
+### Forked & Contributed
+- [go-practical-tips](https://github.com/honlu/go-practical-tips) ⭐2 - Go实用技巧中文版
+- [mediago](https://github.com/honlu/mediago) - 跨平台视频下载工具
+- [handy-ollama](https://github.com/honlu/handy-ollama) - 动手学Ollama，CPU玩转大模型部署
+- [context-keeper](https://github.com/honlu/context-keeper) - AI记忆管理与智能上下文感知平台
+- [coolGuard](https://github.com/honlu/coolGuard) - 基于LiteFlow规则引擎的风控决策系统
+- [eino](https://github.com/honlu/eino) - Go语言LLM/AI应用开发框架
 
 ## 参考
 
