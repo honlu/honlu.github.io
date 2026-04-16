@@ -13,8 +13,8 @@ export default defineConfig({
       { text: '首页', link: '/' },
       {
         text: '博客',
-        link: '/博客/',
-        activeMatch: '/博客/'
+        link: '/blog/',
+        activeMatch: '/blog/'
       },
       {
         text: '笔记',
@@ -24,13 +24,13 @@ export default defineConfig({
       { text: '关于', link: '/about' }
     ],
     sidebar: {
-      '/博客/': [
+      '/blog/': [
         {
           text: '算法',
           items: [
-            { text: '代码随想录', link: '/博客/code_caprice/' },
-            { text: 'CodeTop', link: '/博客/code_top/' },
-            { text: '高频算法', link: '/博客/high_frequency/' }
+            { text: '代码随想录', link: '/blog/code_caprice/' },
+            { text: 'CodeTop', link: '/blog/code_top/' },
+            { text: '高频算法', link: '/blog/high_frequency/' }
           ]
         }
       ],
