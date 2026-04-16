@@ -16,7 +16,9 @@
       "Bash(timeout 30 npm run docs:dev)",
       "Bash(npm run:*)",
       "Bash(kill %1)",
-      "Bash(git ls-tree:*)"
+      "Bash(git ls-tree:*)",
+      "Bash(git fsck:*)",
+      "Bash(git log:*)"
     ]
   }
 }
