@@ -1,0 +1,11 @@
+:root {
+  --vp-c-brand-1: #3b9;
+  --vp-c-brand-2: #428bca;
+  --vp-c-bg: #1a1a1a;
+  --vp-c-bg-soft: #242424;
+}
+
+.dark {
+  --vp-c-bg: #1a1a1a;
+  --vp-c-bg-soft: #242424;
+}

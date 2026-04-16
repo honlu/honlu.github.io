@@ -10,6 +10,7 @@
   "author": "andelu <andelu1996@163.com>",
   "license": "MIT",
   "devDependencies": {
+    "vitepress": "^1.6.0",
     "vuepress": "^1.9.10",
     "vuepress-plugin-auto-sidebar": "^2.3.2"
   },
