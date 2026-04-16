@@ -36,7 +36,7 @@ features:
 
 ### Forked & Contributed
 - [go-practical-tips](https://github.com/honlu/go-practical-tips) ⭐2 - Go实用技巧中文版
-- [llm-universe](https://github.com/honlu/llm-universe) - 面向小白开发者的大模型应用开发教程
+- [llm-universe](https://github.com/datawhalechina/llm-universe) fork自 datawhalechina - 面向小白开发者的大模型应用开发教程
 
 ## 参考
 
