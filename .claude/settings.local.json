@@ -37,7 +37,9 @@
       "Bash(curl -s \"https://api.github.com/users/honlu/repos?sort=updated&per_page=20\")",
       "Bash(python3 -c ':*)",
       "Bash(curl -s \"https://api.github.com/users/honlu/repos?sort=updated&per_page=100&type=owner\")",
-      "Bash(curl -s \"https://api.github.com/users/honlu/repos?sort=updated&per_page=100&type=contribute\")"
+      "Bash(curl -s \"https://api.github.com/users/honlu/repos?sort=updated&per_page=100&type=contribute\")",
+      "Bash(./deploy.sh:*)",
+      "Bash(chmod +x deploy.sh)"
     ]
   }
 }

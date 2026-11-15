@@ -1,32 +1,15 @@
 {
-  "name": "honlu.github.io",
+  "name": "honlu-blog",
   "version": "1.0.0",
-  "description": "我的博客仓库",
-  "main": "index.js",
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/honlu/honlu.github.io.git"
-  },
-  "author": "andelu <andelu1996@163.com>",
-  "license": "MIT",
-  "devDependencies": {
-    "vitepress": "^1.6.0"
-  },
+  "private": true,
+  "description": "Andelu的空间 - VitePress 博客源码",
+  "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs",
-    "deploy": "bash deploy.sh"
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
   },
-  "bugs": {
-    "url": "https://github.com/honlu/honlu.github.io/issues"
-  },
-  "homepage": "https://github.com/honlu/honlu.github.io#readme",
-  "directories": {
-    "doc": "docs"
-  },
-  "keywords": [],
-  "dependencies": {
-    "watchman": "^1.0.0"
+  "devDependencies": {
+    "vitepress": "1.6.4"
   }
 }
