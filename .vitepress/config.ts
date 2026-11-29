@@ -53,81 +53,138 @@ export default defineConfig({
     ],
 
     sidebar: {
-      '/notes/': [
+      '/notes/algorithms/': [
         {
           text: 'Algorithms',
           items: [
             { text: '总览与刷题路径', link: '/notes/algorithms/' },
             { text: 'Labuladong 框架', link: '/notes/algorithms/labuladong/' },
-            { text: 'Hot100 专题', link: '/notes/algorithms/hot100/' },
-            { text: 'Hot100 数组字符串', link: '/notes/algorithms/hot100/01-hash-sliding-window' },
-            { text: 'Hot100 双指针', link: '/notes/algorithms/hot100/02-two-pointers' },
-            { text: 'Hot100 链表', link: '/notes/algorithms/hot100/07-linked-list' },
-            { text: 'Hot100 二叉树', link: '/notes/algorithms/hot100/08-binary-tree' },
-            { text: 'Hot100 回溯', link: '/notes/algorithms/hot100/10-backtrack' },
-            { text: 'Hot100 栈堆贪心', link: '/notes/algorithms/hot100/12-stack-heap-greedy' },
-            { text: 'Hot100 二分数组矩阵', link: '/notes/algorithms/hot100/11-binary-array-matrix' },
-            { text: 'Hot100 图论DP技巧', link: '/notes/algorithms/hot100/09-graph-dp2-misc' },
-            { text: 'Hot100 动态规划', link: '/notes/algorithms/hot100/15-dp' },
-            { text: '代码随想录专题', link: '/notes/algorithms/code-carl/' },
-            { text: '代码随想录精选', link: '/notes/algorithms/code-carl/selected' },
+          ],
+        },
+        {
+          text: 'Hot100 专题',
+          collapsed: false,
+          items: [
+            { text: '专题总览', link: '/notes/algorithms/hot100/' },
+            { text: '数组与字符串', link: '/notes/algorithms/hot100/01-hash-sliding-window' },
+            { text: '双指针', link: '/notes/algorithms/hot100/02-two-pointers' },
+            { text: '链表', link: '/notes/algorithms/hot100/07-linked-list' },
+            { text: '二叉树', link: '/notes/algorithms/hot100/08-binary-tree' },
+            { text: '图论/DP/技巧', link: '/notes/algorithms/hot100/09-graph-dp2-misc' },
+            { text: '回溯', link: '/notes/algorithms/hot100/10-backtrack' },
+            { text: '二分/数组/矩阵', link: '/notes/algorithms/hot100/11-binary-array-matrix' },
+            { text: '栈/堆/贪心', link: '/notes/algorithms/hot100/12-stack-heap-greedy' },
+            { text: '动态规划', link: '/notes/algorithms/hot100/15-dp' },
+          ],
+        },
+        {
+          text: '代码随想录',
+          collapsed: true,
+          items: [
+            { text: '专题概览', link: '/notes/algorithms/code-carl/' },
+            { text: '精选题解', link: '/notes/algorithms/code-carl/selected' },
+          ],
+        },
+        {
+          text: '手写基础',
+          collapsed: true,
+          items: [
             { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
             { text: 'LRU 缓存', link: '/notes/algorithms/datastruct/lru' },
+          ],
+        },
+        {
+          text: '面试',
+          collapsed: true,
+          items: [
             { text: '面试题单', link: '/notes/algorithms/interview/' },
             { text: '面试方法论', link: '/notes/algorithms/interview/methodology' },
           ],
         },
+      ],
+      '/notes/golang/': [
         {
           text: 'Golang',
+          items: [{ text: 'Go 总览', link: '/notes/golang/' }],
+        },
+        {
+          text: '面试题集',
+          collapsed: false,
           items: [
-            { text: 'Go 总览', link: '/notes/golang/' },
             { text: '基础语法(上)', link: '/notes/golang/go-interview/syntax-1' },
             { text: '基础语法(下)', link: '/notes/golang/go-interview/syntax-2' },
+            { text: '数据类型', link: '/notes/golang/go-interview/types' },
+            { text: '基础应用', link: '/notes/golang/go-interview/usage' },
             { text: '并发', link: '/notes/golang/go-interview/concurrency' },
             { text: 'sync 包', link: '/notes/golang/go-interview/sync' },
             { text: 'GC', link: '/notes/golang/go-interview/gc' },
             { text: '实现原理', link: '/notes/golang/go-interview/internals' },
             { text: '代码输出题', link: '/notes/golang/go-interview/code-output' },
-            { text: '实战:错误处理', link: '/notes/golang/practical/error-handling' },
-            { text: '实战:Context', link: '/notes/golang/practical/context' },
-            { text: '实战:并发同步', link: '/notes/golang/practical/concurrency' },
-            { text: '实战:性能优化', link: '/notes/golang/practical/performance' },
           ],
         },
+        {
+          text: '工程实战',
+          collapsed: false,
+          items: [
+            { text: '错误处理', link: '/notes/golang/practical/error-handling' },
+            { text: 'Context', link: '/notes/golang/practical/context' },
+            { text: '并发同步', link: '/notes/golang/practical/concurrency' },
+            { text: '性能优化', link: '/notes/golang/practical/performance' },
+          ],
+        },
+      ],
+      '/notes/database/': [
         {
           text: 'Database',
           items: [
             { text: 'DB 概览', link: '/notes/database/' },
-            { text: 'MySQL', link: '/notes/database/mysql/' },
-            { text: 'Redis', link: '/notes/database/redis/' },
+            { text: 'MySQL 基础/锁/事务', link: '/notes/database/mysql/fundamentals' },
+            { text: 'MySQL 索引18问', link: '/notes/database/mysql/index-18' },
+            { text: 'MySQL 常问', link: '/notes/database/mysql/qa' },
+            { text: 'Redis 面试题', link: '/notes/database/redis/redis' },
           ],
         },
+      ],
+      '/notes/network/': [
         {
           text: 'Network',
           items: [
             { text: 'Network 概览', link: '/notes/network/' },
-            { text: '网络面试题', link: '/notes/network/network-interview/' },
+            { text: '网络面试题(上)', link: '/notes/network/network-interview/network-1' },
+            { text: '网络面试题(下)', link: '/notes/network/network-interview/network-2' },
+            { text: '网络总结(小林coding)', link: '/notes/network/network-interview/summary' },
           ],
         },
+      ],
+      '/notes/os/': [
         {
           text: 'OS',
           items: [
             { text: 'OS 概览', link: '/notes/os/' },
             { text: '进程与线程', link: '/notes/os/process' },
-            { text: '操作系统面试题', link: '/notes/os/os-interview/' },
+            { text: '操作系统面试题', link: '/notes/os/os-interview/os' },
           ],
         },
+      ],
+      '/notes/system-design/': [
         {
           text: 'System Design',
           items: [
-            { text: 'System Design', link: '/notes/system-design/' },
-            { text: '系统架构设计师备考助手', link: '/notes/system-design/arch-exam-prep' },
+            { text: 'System Design 概览', link: '/notes/system-design/' },
+            { text: 'Go 全栈架构实践', link: '/notes/system-design/go-fullstack-architecture' },
+            { text: '系统架构设计师备考', link: '/notes/system-design/arch-exam-prep' },
           ],
         },
+      ],
+      '/notes/ai/': [
         {
           text: 'AI / ML',
+          items: [{ text: '概览', link: '/notes/ai/' }],
+        },
+        {
+          text: 'LLM 应用工程',
+          collapsed: false,
           items: [
-            { text: '概览', link: '/notes/ai/' },
             { text: 'RAG 从入门到生产', link: '/notes/ai/rag' },
             { text: 'Prompt Engineering 实战', link: '/notes/ai/prompt-engineering' },
             { text: 'Function Calling 与 Agent', link: '/notes/ai/function-calling' },
@@ -136,9 +193,15 @@ export default defineConfig({
             { text: '本地 LLM 服务搭建', link: '/notes/ai/local-llm-service' },
             { text: 'LLM 应用评估体系', link: '/notes/ai/llm-evaluation' },
             { text: 'Transformer 架构精讲', link: '/notes/ai/transformer' },
-            { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
-            { text: 'TTS 语音合成选型', link: '/notes/ai/tts' },
-            { text: '语音交互流水线实战', link: '/notes/ai/voice-pipeline' },
+          ],
+        },
+        {
+          text: '语音链路',
+          collapsed: false,
+          items: [
+            { text: 'ASR 语音识别', link: '/notes/ai/asr' },
+            { text: 'TTS 语音合成', link: '/notes/ai/tts' },
+            { text: '语音交互流水线', link: '/notes/ai/voice-pipeline' },
             { text: '端到端语音大模型', link: '/notes/ai/speech-llm' },
           ],
         },
