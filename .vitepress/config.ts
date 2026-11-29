@@ -58,7 +58,20 @@ export default defineConfig({
           text: 'Algorithms',
           items: [
             { text: '总览与刷题路径', link: '/notes/algorithms/' },
-            { text: 'Labuladong 框架', link: '/notes/algorithms/labuladong/' },
+          ],
+        },
+        {
+          text: 'Labuladong 框架',
+          collapsed: true,
+          items: [
+            { text: '框架总览', link: '/notes/algorithms/labuladong/' },
+            { text: '刷题框架思维', link: '/notes/algorithms/labuladong/framework' },
+            { text: '动态规划套路', link: '/notes/algorithms/labuladong/dynamic-programming' },
+            { text: '回溯算法套路', link: '/notes/algorithms/labuladong/backtrack' },
+            { text: 'BFS 算法套路', link: '/notes/algorithms/labuladong/bfs' },
+            { text: '双指针技巧', link: '/notes/algorithms/labuladong/two-pointers' },
+            { text: '二分搜索框架', link: '/notes/algorithms/labuladong/binary-search' },
+            { text: '滑动窗口框架', link: '/notes/algorithms/labuladong/sliding-window' },
           ],
         },
         {

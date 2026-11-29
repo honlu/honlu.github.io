@@ -217,7 +217,24 @@ bucket：
 Golang 把求得的哈希值按照用途一分为二：高位和低位。低位用于寻找当前 key属于 hmap 中的哪个 bucket，而高位用于寻找 bucket 中的哪个 key。
 需要特别指出的一点是：map中的key/value值都是存到同一个数组中的。这样做的好处是：在key和value的长度不同的时候，可以消除padding带来的空间浪费。
 
-![null](https://topgoer.cn/uploads/blog/202104/attach_16778bc2077dd9d7.png)
+Map 底层结构（原图已失效，以文字图替代）：
+
+```text
+hmap（map 的头部结构）
+ ├── count        元素个数
+ ├── B            bucket 数量的对数（bucket 数 = 2^B）
+ ├── buckets      指向 bucket 数组 ──► ┌─────────┐
+ └── oldbucket    扩容时的旧数组        │ bucket0 │
+                                        │  ├─ tophash[8]  （哈希高8位，快速定位key）
+  哈希值定位过程：                        │  ├─ keys[8]     （8个key连续存放）
+   hash(key) = H                         │  └─ values[8]   （8个value连续存放）
+   ├── 低位 B 位 → 选哪个 bucket          │  overflow → 溢出桶
+   └── 高位 8 位  → bucket 内的 tophash    └─────────┘
+```
+
+- key/value **各自连续存放**（非 k/v 交替），消除不同类型 padding 的空间浪费
+- 每个 bucket 最多 8 个 key/value，超过用 **overflow 溢出桶**链接
+- 用「低位选 bucket、高位选 tophash」两级定位，缩小比较范围
 
 Map 的扩容：当 Go 的 map 长度增长到大于加载因子所需的 map 长度时，Go 语言就会将产生一个新的 bucket 数组，然后把旧的 bucket 数组移到一个属性字段 oldbucket中。
 

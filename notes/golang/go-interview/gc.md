@@ -76,7 +76,7 @@ summary: Go 垃圾回收面试题，覆盖 GC 算法演进、三色标记法、S
 
 当垃圾回收开始时，只有白色对象。随着标记过程开始进行时，灰色对象开始出现（着色），这时候波面便开始扩大。当一个对象的所有子节点均完成扫描时，会被着色为黑色。当整个堆遍历完成时，只剩下黑色和白色对象，这时的黑色对象为可达对象，即存活；而白色对象为不可达对象，即死亡。这个过程可以视为以灰色对象为波面，将黑色对象和白色对象分离，使波面不断向前推进，直到所有可达的灰色对象都变为黑色对象为止的过程。如下图所示：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT318w0CXBdAP8Eiarz73oqUSCJC6AX9RGNwQ4nFVYxDicpRwqXz9Sw4S89Q/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-1.png)
 
 图中展示了根对象、可达对象、不可达对象，黑、灰、白对象以及波面之间的关系。
 
@@ -226,11 +226,11 @@ $ go tool trace trace.out
 
 命令来启动可视化界面：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT316M9K59bG0ar8iariaWQNSibR2ZoNya7H8UwTqGNqk6HJ9Rny4nQNghHHA/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-2.png)
 
 选择第一个链接可以获得如下图示：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31Wx5DcsxHX2f2cHpfvTTFbI36ia66Y7aUeSPV2GbGhHe0QscQjViase8w/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-3.png)
 
 右上角的问号可以打开帮助菜单，主要使用方式包括：
 
@@ -252,7 +252,7 @@ Connection Times (ms)              min  mean[+/-sd] median   maxConnect:        
 Percentage of the requests served within a certain time (ms)  50%    171  66%    203  75%    222  80%    239  90%    281  95%    335  98%    365  99%    400 100%    458 (longest request)
 ```
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31SFF1gW9wPSPK2TcmjkTFhl1uCkPXrvLO0Zttku33yGgLibQ0icRXwckw/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-4.png)
 
 GC 反复被触发，一个显而易见的原因就是内存分配过多。我们可以通过 `go tool pprof` 来查看究竟是谁分配了大量内存（使用 web 指令来使用浏览器打开统计信息的可视化图形）：
 
@@ -260,7 +260,7 @@ GC 反复被触发，一个显而易见的原因就是内存分配过多。我�
 $ go tool pprof http://127.0.0.1:6060/debug/pprof/heapFetching profile over HTTP from http://localhost:6060/debug/pprof/heapSaved profile in /Users/changkun/pprof/pprof.alloc_objects.alloc_space.inuse_objects.inuse_space.003.pb.gzType: inuse_spaceTime: Jan 1, 2020 at 11:15pm (CET)Entering interactive mode (type "help" for commands, "o" for options)(pprof) web(pprof)
 ```
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31X8Uj8MIMyolFicXRZYKJSvnsicVbOeLJkqgoflibfWRBNolGVicjv3NdOQ/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-5.png)
 
 可见 `newBuf` 产生的申请的内存过多，现在我们使用 sync.Pool 来复用 `newBuf` 所产生的对象：
 
@@ -279,7 +279,7 @@ Percentage of the requests served within a certain time (ms)  50%     67  66%   
 
 但从 `Requestsper second` 每秒请求数来看，从原来的 506.63 变为 1171.32 得到了近乎一倍的提升。从 trace 的结果来看，GC 也没有频繁的被触发从而长期消耗 CPU 使用率：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT317ylP8OdsLKwooQiadAJPu1uEGgnnkc8JAQZ2AUicicPiaKrgp9ETSHTlaA/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-6.png)
 
 sync.Pool 是内存复用的一个最为显著的例子，从语言层面上还有很多类似的例子，例如在例 1 中， `concat` 函数可以预先分配一定长度的缓存，而后再通过 append 的方式将字符串存储到缓存中：
 
@@ -298,7 +298,7 @@ Percentage of the requests served within a certain time (ms)  50%     68  66%   
 
 并且 GC 的执行频率明显降低：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31NSNehj5negcQwDIb2icrY6AoicakEG4uqOib3Yq4XLdSOU1xIW9cPElag/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-7.png)
 
 在实际实践中可表现为需要紧急处理一些由 GC 带来的瓶颈时，人为将 GOGC 调大，加钱加内存，扛过这一段峰值流量时期。
 
@@ -359,19 +359,19 @@ Go 1.14：替代了仅存活了一个版本的 scavenger，全新的页分配器
 
 可以用下图直观地说明 GC 的演进历史：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31YDibhsPzbrlI9v7ujYJ8S9ibACV5GOheGeMvVpjcHV7LOeqY6QfbAPlg/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-8.png)
 
 在 Go 1 刚发布时的版本中，甚至没有将 Mark-Sweep 的过程并行化，当需要进行垃圾回收时，所有的代码都必须进入 STW 的状态。而到了 Go 1.1 时，官方迅速地将清扫过程进行了并行化的处理，即仅在标记阶段进入 STW。
 
 这一想法很自然，因为并行化导致算法结果不一致的情况仅仅发生在标记阶段，而当时的垃圾回收器没有针对并行结果的一致性进行任何优化，因此才需要在标记阶段进入 STW。对于 Scavenger 而言，早期的版本中会有一个单独的线程来定期将多余的内存归还给操作系统。
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31iasBCEauMWmV9PPq5FgkZZDXvY0t2DFHLr6nzXhUyEywWWvegNNgeVw/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-9.png)
 
 而到了 Go 1.5 后，Go 团队花费了相当大的力气，通过引入写屏障的机制来保证算法的一致性，才得以将整个 GC 控制在很小的 STW 内，而到了 1.8 时，由于新的混合屏障的出现，消除了对栈本身的重新扫描，STW 的时间进一步缩减。
 
 从这个时候开始，Scavenger 已经从独立线程中移除，并合并至系统监控这个独立的线程中，并周期性地向操作系统归还内存，但仍然会有内存溢出这种比较极端的情况出现，因为程序可能在短时间内应对突发性的内存申请需求时，内存还没来得及归还操作系统，导致堆不断向操作系统申请内存，从而出现内存溢出。
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31EoTzOEcncd6xBRRzhQDmmQa4lWZlncz26tG14041Qvjw6pp9hXNiauA/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-10.png)
 
 到了 Go 1.13，定期归还操作系统的问题得以解决，Go 团队开始将周期性的 Scavenger 转化为可被调度的 goroutine，并将其与用户代码并发执行。而到了 Go 1.14，这一向操作系统归还内存的操作时间进一步得到缩减。
 
@@ -474,7 +474,7 @@ $ go run main.go
 Best send delay 330ns at 773.037956ms, worst send delay: 7.127915ms at 579.835487ms. Wall clock: 831.066632ms Best send delay 331ns at 873.672966ms, worst send delay: 6.731947ms at 1.023969626s. Wall clock: 1.515295559s Best send delay 330ns at 1.812141567s, worst send delay: 5.34028ms at 2.193858359s. Wall clock: 2.199921749s Best send delay 338ns at 2.722161771s, worst send delay: 7.479482ms at 2.665355216s. Wall clock: 2.920174197s Best send delay 337ns at 3.173649445s, worst send delay: 6.989577ms at 3.361716121s. Wall clock: 3.615079348s 
 ```
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT3157obNDNzSJkHYc1h1cBmwRL34xNxxcicP1en9QvKqHxGNw7KX4JUnpA/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-11.png)
 
 在这个结果中，第一次的最坏延迟时间高达 7.12 毫秒，发生在程序运行 578 毫秒左右。通过 `go tool trace` 可以发现，这个时间段中，Mark Assist 执行了 7112312ns，约为 7.127915ms；可见，此时最坏情况下，标记辅助拖慢了用户代码的执行，是造成 7 毫秒延迟的原因。
 
@@ -482,7 +482,7 @@ Best send delay 330ns at 773.037956ms, worst send delay: 7.127915ms at 579.83548
 
 同样还是刚才的例子，如果我们仔细观察 Mark Assist 后发生的 Sweep 阶段，竟然对用户代码的影响长达约 30ms，根据调用栈信息可以看到，该 Sweep 过程发生在内存分配阶段：
 
-![图片](https://mmbiz.qpic.cn/mmbiz_png/ASQrEXvmx63jU0ezFJwDpEqS2onywT31FjoxRxkiafZk30icXicibfNLL9YKmeuDWibmiaevqsdRibRhCibicSz63GWISQQ/640?wx_fmt=png&wxfrom=5&wx_lazy=1&wx_co=1)
+![图片](/images/golang/gc-12.png)
 
 ### **3. 由于 GC 算法的不正确性导致 GC 周期被迫重新执行**
 
