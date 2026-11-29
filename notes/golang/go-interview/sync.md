@@ -14,7 +14,7 @@ summary: Go 并发 sync 包面试题，覆盖 Mutex / RWMutex / WaitGroup / Pool
 整理自 *Go-Interview* 仓库的 Go并发 模块，重点是 goroutine / channel / sync 包 / GC 这四大块。每道题尽量附上「答案」和「代码示例」，建议按顺序阅读，先建立心智模型，再回头刷面试题。
 
 > 适合人群：刚学完 GMP 模型、准备 Go 高级岗位面试的同学。
-## go并发编程
+## sync 并发原语
 
 ### Mutex几种状态
 
@@ -176,7 +176,7 @@ func main(){
 	fmt.Println(ret)
 ```
 
-## Go Runtime
+## Go Runtime 与调度
 
 ### 1. goroutine定义
 

@@ -488,9 +488,10 @@ go worker(jobs)
 这是一个个人‘趣闻‘。我自己实际上也犯过这个错误，它变成了一个非常好的学习经验：
 
 ```go
-func doJob(d time.Duration){
-    for ;; time.Sleep(d){
-        ...
+func doJob(d time.Duration) {
+    for {
+        // 执行任务
+        time.Sleep(d) // 休眠期间无法响应取消
     }
 }
 
@@ -520,6 +521,8 @@ func doWork(ctx context.Context, d time.Duration){
 }
 ```
 
+#### 方案一：select + time.Sleep
+
 这个版本有点冗长，但尊重context。例如，如果发送关闭信号，该函数会检查context，如果完成则可以立即停止：
 
 1. ->doWork-> sleep-> shutdown->ctx.Done()->out
@@ -532,6 +535,8 @@ func doWork(ctx context.Context, d time.Duration){
 因此，虽然这种方法更好，但并不完美。
 
 **也许我们可以做的更好？**
+
+#### 方案二：select + time.After
 
 我们一直在使用time包来管理暂停，所以我们可以考虑一些调整来改进这些工作方式。
 
@@ -553,6 +558,8 @@ func doWork(ctx context.Context, d time.Duration){
 
 - 它每次运行循环时都会创建一个新的计时器通道（timer channel）,这可能会导致不必要的分配。
 - 另外，Go社区经常指出，存在短期内存泄漏问题。如果函数在计时器耗尽之前由于ctx.Done()而退出，则time.After计时器仍在后台嘀嗒作响直到完成，这并不理想。
+
+#### 方案三：复用 Timer
 
 现在，我们需要考虑一个稍微复杂的解决方案，可以更有效地处理计时器：
 
@@ -579,6 +586,8 @@ func doWork(ctx context.Context, d time.Duration){
 
 如果计时器已经停止，我们确保通过接受`delay.C`来清楚通道。
 
+#### 为什么不直接使用 Ticker
+
 > "为什么不只是Ticker?"
 
 对于某些场景来说，Tickers是一个更干净的解决方案。
@@ -586,6 +595,8 @@ func doWork(ctx context.Context, d time.Duration){
 timers通常用于一次性事件，ticker用来处理重复行事件。然而，使用ticker的细微差别之一是，它不会停下来检查前一个任务是否已完成，而是会根据设置的时间间隔继续滚动。
 
 例如，如果我们将Ticker设为1分钟，但我们的任务需要2分钟，则无论如何，Ticker仍会一分钟后发送到channel。这意味着一旦我们的较长任务完成，Ticker会立即触发该任务立即重新开始。
+
+#### 重置 Ticker 的陷阱
 
 > "我们可以在每个任务完成后重置Ticker以避免任务重叠吗？"
 

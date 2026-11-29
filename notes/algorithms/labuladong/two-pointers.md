@@ -7,12 +7,14 @@ summary: 快慢指针 / 左右指针两大套路，覆盖链表环、两数之�
 ---
 > 快慢指针 / 左右指针两大套路，覆盖链表环、两数之和、二分等场景。
 
-# 开篇碎碎念
+# 双指针技巧套路框架
+
+## 内容说明
 
 整理自 *GoLabuladongAlgorithm* 仓库的 labuladong 算法小抄系列，原作者用 Python 写，这里整理的是 Go 版实现（部分保留了伪代码与图解）。建议先读「学习算法和刷题的框架思维」建立心智模型，再按顺序刷每道例题。
 
 > 适合人群：想要形成算法解题套路、不再死记硬背题解的同学。
-## 5、双指针技巧套路
+## 双指针的两类技巧
 
 **前情提示：Go语言学习者。本文参考https://labuladong.online/algo，代码自己参考抒写，若有不妥之处，感谢指正**
 
@@ -40,7 +42,7 @@ summary: 快慢指针 / 左右指针两大套路，覆盖链表环、两数之�
 
 快慢指针一般都初始化指向链表的头结点 head，前进时快指针 fast 在前，慢指针 slow 在后，巧妙解决一些链表中的问题。
 
-**1、判定链表中是否含有环**
+#### 1. 判定链表中是否含有环
 
 这应该属于链表最基本的操作了，如果读者已经知道这个技巧，可以跳过。
 
@@ -91,9 +93,9 @@ func hasCycle(head *ListNode) bool {
 }
 ```
 
-**2、已知链表中含有环，返回这个环的起始位置**
+#### 2. 找到环的起始位置
 
-![1](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E5%8F%8C%E6%8C%87%E9%92%88/1.png)
+![1](/images/algorithms/two-pointers/1.png)
 
 这个问题一点都不困难，有点类似脑筋急转弯，先直接看代码：
 
@@ -128,17 +130,17 @@ func detectCycle(head *ListNode) *ListNode{
 
 第一次相遇时，假设慢指针 slow 走了 k 步，那么快指针 fast 一定走了 2k 步，也就是说比 slow 多走了 k 步（也就是环的长度）。
 
-![2](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E5%8F%8C%E6%8C%87%E9%92%88/2.png)
+![2](/images/algorithms/two-pointers/2.png)
 
 设相遇点距环的起点的距离为 m，那么环的起点距头结点 head 的距离为 k - m，也就是说如果从 head 前进 k - m 步就能到达环起点。
 
 巧的是，如果从相遇点继续前进 k - m 步，也恰好到达环起点。
 
-![3](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E5%8F%8C%E6%8C%87%E9%92%88/3.png)
+![3](/images/algorithms/two-pointers/3.png)
 
 所以，只要我们把快慢指针中的任一个重新指向 head，然后两个指针同速前进，k - m 步后就会相遇，相遇之处就是环的起点了。
 
-**3、寻找链表的中点**
+#### 3. 寻找链表的中点
 
 类似上面的思路，我们还可以让快指针一次前进两步，慢指针一次前进一步，当快指针到达链表尽头时，慢指针就处于链表的中间位置。
 
@@ -153,7 +155,7 @@ return slow
 
 当链表的长度是奇数时，slow 恰巧停在中点位置；如果长度是偶数，slow 最终的位置是中间偏右：
 
-![center](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E5%8F%8C%E6%8C%87%E9%92%88/center.png)
+![center](/images/algorithms/two-pointers/center.png)
 
 寻找链表中点的一个重要作用是对链表进行归并排序。
 
@@ -161,7 +163,7 @@ return slow
 
 但是现在你学会了找到链表的中点，就能实现链表的二分了。关于归并排序的具体内容本文就不具体展开了。
 
-**4、寻找链表的倒数第 k 个元素**
+#### 4. 寻找链表的倒数第 k 个元素
 
 我们的思路还是使用快慢指针，让快指针先走 k 步，然后快慢指针开始同速前进。这样当快指针走到链表末尾 null 时，慢指针所在的位置就是倒数第 k 个链表节点（为了简化，假设 k 不会超过链表长度）：
 
@@ -182,7 +184,7 @@ return slow
 
 左右指针在数组中实际是指两个索引值，一般初始化为 left = 0, right = nums.length - 1 。
 
-**1、二分查找**
+#### 1. 二分查找
 
 前文「二分查找」有详细讲解，这里只写最简单的二分算法，旨在突出它的双指针特性：
 
@@ -205,11 +207,11 @@ func search(nums []int, target int) int{
 }
 ```
 
-**2、两数之和**
+#### 2. 两数之和
 
 直接看一道 LeetCode 题目吧：
 
-![title](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E5%8F%8C%E6%8C%87%E9%92%88/title.png)
+![title](/images/algorithms/two-pointers/title.png)
 
 只要数组有序，就应该想到双指针技巧。这道题的解法有点类似二分查找，通过调节 left 和 right 可以调整 sum 的大小：
 
@@ -234,7 +236,7 @@ func twoSum(numbers []int, target int) []int {
 }
 ```
 
-**3、反转数组**
+#### 3. 反转数组
 
 ```go
 func reverse(nums []int){
@@ -251,7 +253,7 @@ func reverse(nums []int){
 }
 ```
 
-**4、滑动窗口算法**
+#### 4. 滑动窗口算法
 
 这也许是双指针技巧的最高境界了，如果掌握了此算法，可以解决一大类子字符串匹配的问题，不过「滑动窗口」稍微比上述的这些算法复杂些。
 

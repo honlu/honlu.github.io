@@ -195,7 +195,7 @@ func main() {
 }
 ```
 
-### 35.Golang Slice的扩容机制，有什么注意点
+### 10.Golang Slice的扩容机制，有什么注意点
 
 Go 中切片扩容的策略是这样的：
 
@@ -209,7 +209,7 @@ Go 中切片扩容的策略是这样的：
 
 要复制一个Slice，最好使用Copy函数。
 
-### 36.Golang Map底层实现
+### 11.Golang Map底层实现
 
 Golang 中 map 的底层实现是一个散列表，因此实现 map 的过程实际上就是实现散表的过程。
 在这个散列表中，主要出现的结构体有两个，**一个叫hmap(a header for a go map)，一个叫bmap(a bucket for a Go map，通常叫其bucket)**。
@@ -250,11 +250,11 @@ Map 的扩容：当 Go 的 map 长度增长到大于加载因子所需的 map �
 
 注意：并不是立刻把旧的数组中的元素转义到新的 bucket 当中，而是，只有当访问到具体的某个 bucket 的时候，会把 bucket 中的数据转移到新的 bucket 中。
 
-### 37.Golang的内存模型，为什么小对象多了会造成gc压力
+### 12.Golang的内存模型，为什么小对象多了会造成gc压力
 
 通常**小对象过多会导致 GC 三色法消耗过多的GPU**。优化思路是，减少对象分配。
 
-### 38.Data Race问题怎么解决？能不能不加锁解决这个问题
+### 13.Data Race问题怎么解决？能不能不加锁解决这个问题
 
 data race 译作数据竞争，比如不同的goroutine并发读写同一个变量，可能会发生数据竞争。
 
@@ -274,7 +274,7 @@ $ go run -race mysrc.go  // 编译和运行程序 $ go build -race mycmd
 
 要想解决数据竞争的问题**可以使用互斥锁sync.Mutex,解决数据竞争(Data race)**,也**可以使用管道解决,使用管道的效率要比互斥锁高**。
 
-### 39.在 range 迭代 slice 时，你怎么修改值的
+### 14.在 range 迭代 slice 时，你怎么修改值的
 
 在 range 迭代中，得到的值其实是元素的一份值拷贝，更新拷贝并不会更改原来的元素，即是拷贝的地址并不是原有元素的地址。
 
@@ -312,7 +312,7 @@ func main() {
 }
 ```
 
-### 40.nil  和 nil interface 的区别
+### 15.nil  和 nil interface 的区别
 
 虽然 interface 看起来像指针类型，但它不是。interface 类型的变量只有在类型和值均为 nil 时才为 nil.如果你的 interface 变量的值是跟随其他变量变化的，与 nil 比较相等时小心。如果你的函数返回值类型是 interface，更要小心这个坑：
 
@@ -350,13 +350,13 @@ func main() {
 }
 ```
 
-### 41.select可以用于什么【可看26】
+### 16.select可以用于什么【可看26】
 
 常用语gorotine的完美退出。
 
 golang 的 select 就是监听 IO 操作，当 IO 操作发生时，触发相应的动作每个case语句里必须是一个IO操作，确切的说，应该是一个面向channel的IO操作。
 
-### 42. 指针数据坑
+### 17. 指针数据坑
 
 range到底有什么坑呢，我们先来运行一个例子吧。
 
@@ -444,7 +444,7 @@ for k,_ := range u{
 ......略
 ```
 
-### 43. 是否会造成死循环
+### 18. 是否会造成死循环
 
 来看一段代码：
 
@@ -459,9 +459,9 @@ func main() {
 
 这一段代码会造成死循环吗？答案：当然不会，**前面都说了range会对切片做拷贝，新增的数据并不在拷贝内容中，并不会发生死循环。**这种题一般会在面试中问，可以留意下的。
 
-### 你不知道的range用法
+### 19. range 遍历 map 时删除或新增元素
 
-#### delete
+#### 19.1 遍历期间删除元素
 
 没看错，删除，在range迭代时，可以删除map中的数据，第一次见到这么使用的，我刚听到确实不太相信，所以我就去查了一下官方文档，确实有这个写法：
 
@@ -498,13 +498,13 @@ func main()  {
   fmt.Println(d)
 }
 
-# 运行结果
-map[song:太帅了]
+// 运行结果
+// map[song:太帅了]
 ```
 
 从运行结果我们可以看出，key为asong的这位帅哥被从帅哥map中删掉了，哇哦，可气呀。这个方法，相信很多小伙伴都不知道，今天教给你们了，以后可以用起来了。
 
-#### add
+#### 19.2 遍历期间新增元素
 
 上面是删除，那肯定会有新增呀，直接看代码吧。
 
@@ -521,58 +521,33 @@ func main()  {
 }
 ```
 
-这里我把打印放到了range里，你们思考一下，新增的元素，在遍历时能够遍历到呢。我们来验证一下。
+这里新增的元素不保证会在当前遍历中再次被访问。Go 规范只保证：已经存在、但尚未访问的条目如果被删除，就不会再产生对应迭代值；遍历期间新增的条目可能被访问，也可能被跳过。
 
 ```go
-func main()  {
-  var addTomap = func() {
-    var t = map[string]string{
-      "asong": "太帅",
-      "song": "好帅",
-      "asong1": "非常帅",
+func main() {
+    d := map[string]string{"asong": "太帅", "song": "好帅"}
+    for k := range d {
+        d["song2020"] = "真帅"
+        fmt.Println(k, d[k])
     }
-    for k := range t {
-      t["song2020"] = "真帅"
-      fmt.Printf("%s%s ", k, t[k])
-    }
-  }
-  for i := 0; i  doublecap {
-    newcap = cap
-  } else {
-    // 原 slice 容量小于 1024 的时候，新 slice 容量按2倍扩容
-    if old.cap  maxAlloc
-    newcap = int(capmem)
-    case et.size == sys.PtrSize:
-    lenmem = uintptr(old.len) * sys.PtrSize
-    newlenmem = uintptr(cap) * sys.PtrSize
-    capmem = roundupsize(uintptr(newcap) * sys.PtrSize)
-    overflow = uintptr(newcap) > maxAlloc/sys.PtrSize
-    newcap = int(capmem / sys.PtrSize)
-    case isPowerOfTwo(et.size):
-    var shift uintptr
-    if sys.PtrSize == 8 {
-      // Mask shift for better code generation.
-      shift = uintptr(sys.Ctz64(uint64(et.size))) & 63
-    } else {
-      shift = uintptr(sys.Ctz32(uint32(et.size))) & 31
-    }
-    lenmem = uintptr(old.len)  (maxAlloc >> shift)
-    newcap = int(capmem >> shift)
-    default:
-    lenmem = uintptr(old.len) * et.size
-    newlenmem = uintptr(cap) * et.size
-    capmem, overflow = math.MulUintptr(et.size, uintptr(newcap))
-    capmem = roundupsize(capmem)
-    newcap = int(capmem / et.size)
-  }
 }
 ```
 
-通过源代码可以总结切片扩容策略：
+不要依赖“新增元素一定被遍历”或“一定不被遍历”；有确定性需求时，应先收集 key，再分阶段修改 map。
 
-> 切片**在扩容时会进行内存对齐**，这个和内存分配策略相关。**进行内存对齐之后，新 slice 的容量是要 大于等于老 slice 容量的 2倍或者1.25倍，当原 slice 容量小于 1024 的时候，新 slice 容量变成原来的 2 倍；原 slice 容量超过 1024，新 slice 容量变成原来的1.25倍。**
+### 20. Slice 扩容时容量如何变化
 
-### 48. 参数传递切片和切片指针有什么区别？
+容量不足时，`append` 会申请更大的底层数组并复制已有元素。扩容策略是 runtime 的实现细节，会随 Go 版本、元素大小及内存对齐而变化。
+
+早期资料常用“1024 以下翻倍、以上约 1.25 倍”概括旧版本行为，但不能把它当作跨版本保证。工程上只需保证：
+
+- 扩容后容量足以容纳新增元素
+- 扩容可能改变底层数组，因此其他切片是否受影响取决于是否仍共享原数组
+- 已知大致元素数量时用 `make([]T, 0, n)` 预分配，减少扩容次数
+
+需要精确验证当前环境行为时，可在目标 Go 版本下用 `cap(s)` 做实验，而不是硬编码某一版本的阈值。
+
+### 21. 参数传递切片和切片指针有什么区别？
 
 我们都知道切片底层就是一个结构体，里面有三个元素：
 
@@ -627,7 +602,7 @@ inner slice:  [asong Golang梦工厂]
 
 参数传递切片指针就很容易理解了，**如果你想修改切片中元素的值，并且更改切片的容量和底层数组，则应该按指针传递。**
 
-### 49. range遍历切片有什么要注意的？
+### 22. range 遍历切片有什么要注意的？
 
 Go语言提供了range关键字用于for 循环中迭代数组(array)、切片(slice)、通道(channel)或集合(map)的元素，有两种使用方式：
 
@@ -687,4 +662,4 @@ func main()  {
 
 因为使用range遍历切片u，变量v是拷贝切片中的数据，修改拷贝数据不会对原切片有影响。
 
-### 参考：[Golang 50题 笔记 - 格罗玛什·地狱咆哮 - 博客园 (cnblogs.com)](https://www.cnblogs.com/arvin-an/p/14666978.html)
+参考：[Golang 50题 笔记 - 格罗玛什·地狱咆哮 - 博客园 (cnblogs.com)](https://www.cnblogs.com/arvin-an/p/14666978.html)

@@ -14,7 +14,7 @@ summary: Go 并发基础面试题，覆盖 goroutine 原理、channel 用法、s
 整理自 *Go-Interview* 仓库的 Go并发 模块，重点是 goroutine / channel / sync 包 / GC 这四大块。每道题尽量附上「答案」和「代码示例」，建议按顺序阅读，先建立心智模型，再回头刷面试题。
 
 > 适合人群：刚学完 GMP 模型、准备 Go 高级岗位面试的同学。
-## 并发基础
+## Goroutine 泄漏与 GC 基础
 
 ### 0.说出一个避免Goroutine泄露的措施
 
@@ -111,7 +111,9 @@ func main() {
 
 满足弱三色不变性：黑色节点允许引用白色节点，但是该白色节点有其他灰色节点间接的引用（确保不会被遗漏） 当白色节点被删除了一个引用时，悲观地认为它一定会被一个黑色节点新增引用，所以将它置为灰色
 
-### 2. GPM 调度 和 CSP 模型
+## GMP 调度与 CSP
+
+### 2. GMP 调度 和 CSP 模型
 
 **协程的深入剖析**
 
@@ -155,6 +157,8 @@ GMP 调度模型示意（原图已失效，以文字图替代）：
 - **P 与 M 绑定**才能执行 G；P 的数量 = GOMAXPROCS（默认 CPU 核数）
 - G 优先在 P 的**本地队列**排队，本地满了放**全局队列**（工作窃取：空闲 P 会从其他 P 偷一半 G）
 - G 系统调用阻塞时，M 释放 P，让其他 M 接过 P 继续跑队列里的 G
+
+## Channel
 
 ### 3. CHAN 原理
 
@@ -209,7 +213,7 @@ panic 出现的场景还有：
 - 关闭已经关闭的 channel
 - 向已经关闭的 channel 中写数据
 
-#### 3.2 无缓冲 Chan 的发送和接收是否同步?
+#### 3.3 无缓冲 Chan 的发送和接收是否同步?
 
 ```
 // 无缓冲的channel由于没有缓冲发送和接收需要同步
@@ -220,9 +224,9 @@ ch := make(chan int, 2)
 
 channel 无缓冲时，发送阻塞直到数据被接收，接收阻塞直到读到数据；channel有缓冲时，当缓冲满时发送阻塞，当缓冲空时接收阻塞。
 
-#### 3.3 无缓冲的 channel 和 有缓冲的 channel 的区别？
+#### 3.4 无缓冲 channel 和有缓冲 channel 的区别？
 
-## 答案
+#### 答案
 
 对于无缓冲的 channel，发送方将阻塞该信道，直到接收方从该信道接收到数据为止，而接收方也将阻塞该信道，直到发送方将数据发送到该信道中为止。
 
@@ -260,6 +264,8 @@ func main() {
 	time.Sleep(time.Second * 5)
 }
 ```
+
+## Context
 
 ### 4. context 结构原理
 
@@ -299,6 +305,8 @@ Context 只定义了接口，凡是实现该接口的类都可称为是一种 co
 - 「Done」 方法：返回一个只读的 channel ，类型为 struct{}。如果这个 chan 可以读取，说明已经发出了取消信号，可以做清理操作，然后退出协程，释放资源。
 - 「Err」 方法：返回Context 被取消的原因。
 - 「Value」 方法：获取 Context 上绑定的值，是一个键值对，通过 key 来获取对应的值。
+
+## 内存、同步与常见面试题
 
 ### 5. 竞态、内存逃逸
 
@@ -646,9 +654,9 @@ func (d Door) Close() {
 }
 ```
 
-### Go 可以限制运行时操作系统线程的数量吗？
+### 31. Go 可以限制运行时操作系统线程的数量吗？
 
-## 答案
+#### 答案
 
 The GOMAXPROCS variable limits the number of operating system threads that can execute user-level Go code simultaneously. There is no limit to the number of threads that can be blocked in system calls on behalf of Go code; those do not count against the GOMAXPROCS limit.
 
