@@ -149,6 +149,7 @@ export default defineConfig({
           items: [
             { text: '全部文章', link: '/blog/' },
             { text: '技术', link: '/blog/tech/' },
+            { text: 'Go全栈项目复盘', link: '/blog/tech/go-fullstack-retrospective' },
             { text: '职业', link: '/blog/career/' },
             { text: '观点', link: '/blog/perspective/' },
             { text: '生活', link: '/blog/life/' },
