@@ -218,6 +218,7 @@ export default defineConfig({
           items: [
             { text: '具身智能与 VLN/VLA 入门', link: '/notes/ai/embodied-ai-foundations' },
             { text: 'VLA 与机器人学习实战', link: '/notes/ai/vla-robot-learning' },
+            { text: 'Diffusion Policy与World Model', link: '/notes/ai/diffusion-policy-world-model' },
           ],
         },
         {
