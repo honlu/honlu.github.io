@@ -52,4 +52,5 @@ next: false
 ### 第四阶段：具身智能模型
 
 - [具身智能入门：从 VLM 到 VLN 与 VLA](/notes/ai/embodied-ai-foundations.html) - 感知-规划-行动闭环、导航与操作、动作表示与模仿/强化学习
+- [VLA 模型与机器人学习实战](/notes/ai/vla-robot-learning.html) - 轨迹数据、动作归一化、行为克隆、动作分块与OpenVLA/π0
 
