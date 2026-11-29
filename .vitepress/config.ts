@@ -57,7 +57,6 @@ export default defineConfig({
         {
           text: 'Algorithms',
           items: [
-            { text: '笔记总览', link: '/notes/' },
             { text: '总览与刷题路径', link: '/notes/algorithms/' },
           ],
         },
@@ -121,7 +120,6 @@ export default defineConfig({
         {
           text: 'Golang',
           items: [
-            { text: '笔记总览', link: '/notes/' },
             { text: 'Go 总览', link: '/notes/golang/' },
           ],
         },
@@ -204,7 +202,6 @@ export default defineConfig({
         {
           text: 'AI / ML',
           items: [
-            { text: '笔记总览', link: '/notes/' },
             { text: 'AI 概览', link: '/notes/ai/' },
           ],
         },
