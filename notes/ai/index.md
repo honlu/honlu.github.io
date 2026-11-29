@@ -26,6 +26,7 @@ summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记�
 ### 第一阶段：基础文本模型（LLM 应用工程系列）
 
 - [RAG 从入门到生产](/notes/ai/rag.html) - 检索增强生成：Embedding 选型、向量库、检索优化、评估体系
+- [Prompt Engineering 实战](/notes/ai/prompt-engineering.html) - 结构化输出、Few-shot、思维链、Prompt 工程化与注入防护
 
 ### 第二阶段：语音链路模型
 
