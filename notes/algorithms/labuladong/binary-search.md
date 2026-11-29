@@ -28,14 +28,7 @@ summary: 二分查找的统一模板：明确区间定义、注意边界细节�
 
 从此，图书馆丢了 N - 1 本书。
 
-二分查找并不简单，Knuth 大佬（发明 KMP 算法的那位）都说二分查找：**思路很简单，细节是魔鬼**。很多人喜欢拿整型溢出的 bug 说事儿，但是二分查找真正的坑根本就不是那个细节问题，而是在于到底要给 `mid` 加一还是减一，for 里到底用 ` target{
-    // 搜索区间变为[left, mid - 1]
-    right = mid - 1
-}else{
-    // 相等，收缩右侧边界
-    right = mid - 1  
-}
-```
+二分查找并不简单，Knuth 大佬（发明 KMP 算法的那位）都说二分查找：**思路很简单，细节是魔鬼**。很多人喜欢拿整型溢出的 bug 说事儿，但是二分查找真正的坑根本就不是那个细节问题，而是在于到底要给 `mid` 加一还是减一，循环里到底用 `<` 还是 `<=`。
 
 由于 while 的退出条件是 `left == right + 1`，所以当 `target` 比 `nums` 中所有元素都大时，会存在以下情况使得索引越界：
 
@@ -53,22 +46,23 @@ return left
 至此，整个算法就写完了，完整代码如下：
 
 ```go
-// 左侧边界的统一写法
-func leftBound(nums []int, target int) int{
+// 左侧边界的统一写法：两端都闭区间 [left, right]
+func leftBound(nums []int, target int) int {
     left := 0
-    right := len(nums) - 1 
-    // 搜索区间[left, right]
-    for left  target{
-            // 搜索区间变为[left, mid - 1]
+    right := len(nums) - 1
+    for left <= right {
+        mid := left + (right-left)/2
+        if nums[mid] < target {
+            left = mid + 1
+        } else if nums[mid] > target {
             right = mid - 1
-        }else{
-            // 相等，收缩右侧边界
-            right = mid - 1  
+        } else {
+            // 相等时不返回，继续收缩右侧边界
+            right = mid - 1
         }
     }
-    // 检查出界情况
-    if left >= len(nums) || nums[left] != target{
-		return -1
+    if left >= len(nums) || nums[left] != target {
+        return -1
     }
     return left
 }
@@ -81,65 +75,72 @@ func leftBound(nums []int, target int) int{
 类似寻找左侧边界的算法，这里也会提供两种写法，还是先写常见的左闭右开的写法，只有两处和搜索左侧边界不同，已标注：
 
 ```go
-func rightBound(nums []int, target int) int{
-    if len(nums) == 0{
+// 寻找右侧边界的二分查找（左闭右开区间 [left, right)）
+func rightBound(nums []int, target int) int {
+    if len(nums) == 0 {
         return -1
     }
     left := 0
-    right := len(nums) 
+    right := len(nums) // 注意：左闭右开，right 初始为 len(nums)
 
-    for left  target{
-            // 搜索区间变为[left, mid - 1]
-            right = mid - 1
-        }else{
-            // 相等。注意这里改成收缩左侧边界即可
-            left = mid + 1  
+    for left < right { // 注意：终止条件 left == right
+        mid := left + (right-left)/2
+        if nums[mid] == target {
+            // 相等，不返回，锁定右侧边界：收缩左侧
+            left = mid + 1
+        } else if nums[mid] < target {
+            left = mid + 1
+        } else if nums[mid] > target {
+            right = mid
         }
     }
-    // 检查出界情况.注意这里检查right越界的情况，见下图
-    if right  target{
-            right = mid -1   
-        }else{
-            // 相等.直接返回
-            return mid
-        }
+    // 检查出界：target 比所有数都大时，left 会等于 len(nums)
+    if left == 0 || nums[left-1] != target {
+        return -1
     }
-    // 直接返回
-    return -1
+    return left - 1 // 注意：返回 left-1
 }
 
-// 左侧边界的统一写法
-func leftBound(nums []int, target int) int{
+// 左侧边界的统一写法（两端都闭区间 [left, right]）
+func leftBound(nums []int, target int) int {
     left := 0
-    right := len(nums) - 1 
-    for left  target{
+    right := len(nums) - 1 // 注意：两端都闭，right 初始为 len-1
+    for left <= right { // 注意：终止条件 left == right+1
+        mid := left + (right-left)/2
+        if nums[mid] < target {
+            left = mid + 1
+        } else if nums[mid] > target {
             right = mid - 1
-        }else{
-            // 相等，不返回，锁定左侧边界
-            right = mid - 1  
+        } else if nums[mid] == target {
+            // 相等，不返回，锁定左侧边界：收缩右侧
+            right = mid - 1
         }
     }
-    // 检查left出界情况
-    if left >= len(nums) || nums[left] != target{
-		return -1
+    // 检查 left 出界情况
+    if left >= len(nums) || nums[left] != target {
+        return -1
     }
     return left
 }
 
-// 右侧统一写法
-func rightBound(nums []int, target int) int{
+// 右侧统一写法（两端都闭区间 [left, right]）
+func rightBoundClosed(nums []int, target int) int {
     left := 0
-    right := len(nums) - 1 
-    for left  target{
+    right := len(nums) - 1 // 两端都闭
+    for left <= right {
+        mid := left + (right-left)/2
+        if nums[mid] < target {
+            left = mid + 1
+        } else if nums[mid] > target {
             right = mid - 1
-        }else{
-            // 相等。不返回，锁定右侧边界
-            left = mid + 1  
+        } else if nums[mid] == target {
+            // 相等，不返回，锁定右侧边界：收缩左侧
+            left = mid + 1
         }
     }
-    // 检查right越界的情况
-    if right < 0 || nums[right] != target{
-		return -1
+    // 检查 right 越界的情况
+    if right < 0 || nums[right] != target {
+        return -1
     }
     return right
 }

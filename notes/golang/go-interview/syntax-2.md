@@ -218,3 +218,4 @@ func (l Lamp) Off() {
 ------
 
 #### 来源：[Go 语言笔试面试题(基础语法) | 极客面试 | 极客兔兔 (geektutu.com)](https://geektutu.com/post/qa-golang-1.html)
+```

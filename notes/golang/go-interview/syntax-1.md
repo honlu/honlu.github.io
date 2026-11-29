@@ -183,7 +183,15 @@ func main() {
 
 ```go
 func main() {
-    for i := 0; i 
+    for i := 0; i < 3; i++ {
+        i := i // 每轮迭代创建局部变量，避免闭包共享同一个变量
+        go func() {
+            fmt.Println(i)
+        }()
+    }
+    time.Sleep(time.Second)
+}
+```
 
 ### 35.Golang Slice的扩容机制，有什么注意点
 

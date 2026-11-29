@@ -129,7 +129,31 @@ func backTrack(nums []int, track []int) {
 		copy(p, track) // 学习新函数
 		res = append(res, p)
 	}
-	for i := 0; i  PS：皇后可以攻击同一行、同一列、左上左下右上右下四个方向的任意单位。
+	for i := 0; i < len(nums); i++ {
+		// 排除不合法的选择
+		if contains(track, nums[i]) {
+			continue
+		}
+		// 做选择
+		track = append(track, nums[i])
+		// 进入下一层决策树
+		backTrack(nums, track)
+		// 取消选择
+		track = track[:len(track)-1]
+	}
+}
+
+func contains(arr []int, target int) bool {
+	for _, v := range arr {
+		if v == target {
+			return true
+		}
+	}
+	return false
+}
+```
+
+> PS：皇后可以攻击同一行、同一列、左上左下右上右下四个方向的任意单位。
 
 这个问题本质上跟全排列问题差不多，决策树的每一层表示棋盘上的每一行；每个节点可以做出的选择是，在该行的任意一列放置一个皇后。
 

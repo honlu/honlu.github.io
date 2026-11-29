@@ -72,7 +72,14 @@ for _,状态1 = range 状态1的所有取值{
 
 ```go
 func fib(n int) int {
-    if n  PS：但凡遇到需要递归的问题，最好都画出递归树，这对你分析算法的复杂度，寻找算法低效的原因都有巨大帮助。
+    if n <= 1 {
+        return n
+    }
+    return fib(n-1) + fib(n-2)
+}
+```
+
+> PS：但凡遇到需要递归的问题，最好都画出递归树，这对你分析算法的复杂度，寻找算法低效的原因都有巨大帮助。
 
 这个递归树怎么理解？就是说想要计算原问题 `f(20)`，我就得先计算出子问题 `f(19)` 和 `f(18)`，然后要计算 `f(19)`，我就要先算出子问题 `f(18)` 和 `f(17)`，以此类推。最后遇到 `f(1)` 或者 `f(2)` 的时候，结果已知，就能直接返回结果，递归树不再向下生长了。
 
@@ -103,7 +110,14 @@ func fib(n int) int {
 }
 func helper(memo []int, n int) int {
     // base case
-    if n  PS：关于最优子结构的问题，后文 [动态规划答疑篇](https://labuladong.online/algo/3/23/68/) 还会再举例探讨。
+    if n <= 1 {
+        return n
+    }
+    return fib(n-1) + fib(n-2)
+}
+```
+
+> PS：关于最优子结构的问题，后文 [动态规划答疑篇](https://labuladong.online/algo/3/23/68/) 还会再举例探讨。
 
 那么，既然知道了这是个动态规划问题，就要思考**如何列出正确的状态转移方程**？
 
@@ -134,7 +148,19 @@ func coinChange(coins []int, amount int)int{
     return dp(amount)
 }
 func min(x, y int) int {
-    if x  PS：这里 `coinChange` 和 `dp` 函数的签名完全一样，所以理论上不需要额外写一个 `dp` 函数。但为了后文讲解方便，这里还是另写一个 `dp` 函数来实现主要逻辑。
+    if x == 0 {
+        return 0
+    }
+    if x < 0 {
+        return -1
+    }
+    // 初始化备忘录
+    memo := make(map[int]int)
+    return dp(memo, x)
+}
+```
+
+> PS：这里 `coinChange` 和 `dp` 函数的签名完全一样，所以理论上不需要额外写一个 `dp` 函数。但为了后文讲解方便，这里还是另写一个 `dp` 函数来实现主要逻辑。
 
 至此，状态转移方程其实已经完成了，以上算法已经是暴力解法了，以上代码的数学形式就是状态转移方程：
 
@@ -158,7 +184,29 @@ func coinChange(coins []int, amount int)int{
     // 备忘录全初始化为0
     memo = make([]int, amount + 1)
     //初始化memo
-    for i:=0;i PS：为啥 `dp` 数组初始化为 `amount + 1` 呢，因为凑成 `amount` 金额的硬币数最多只可能等于 `amount`（全用 1 元面值的硬币），所以初始化为 `amount + 1` 就相当于初始化为正无穷，便于后续取最小值。为啥不直接初始化为 int 型的最大值 `Integer.MAX_VALUE` 呢？因为后面有 `dp[i - coin] + 1`，这就会导致整型溢出。
+    for i := 0; i < len(dp); i++ {
+        dp[i] = amount + 1
+    }
+    dp[0] = 0
+    // 外层 for 循环在遍历所有状态的所有取值
+    for i := 0; i < len(dp); i++ {
+        // 内层 for 循环在求所有选择的最小值
+        for _, coin := range coins {
+            // 子问题无解，跳过
+            if i-coin < 0 {
+                continue
+            }
+            dp[i] = min(dp[i], 1+dp[i-coin])
+        }
+    }
+    if dp[amount] == amount+1 {
+        return -1
+    }
+    return dp[amount]
+}
+```
+
+> PS：为啥 `dp` 数组初始化为 `amount + 1` 呢，因为凑成 `amount` 金额的硬币数最多只可能等于 `amount`（全用 1 元面值的硬币），所以初始化为 `amount + 1` 就相当于初始化为正无穷，便于后续取最小值。为啥不直接初始化为 int 型的最大值呢？因为后面有 `dp[i - coin] + 1`，这就会导致整型溢出。
 
 ### 三、最后总结
 
