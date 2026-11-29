@@ -35,3 +35,12 @@ summary: Golang 笔记总入口：基础语法、并发、sync、GC、实现原�
 ## 面试高频
 
 - [Go 代码输出题汇总](/notes/golang/go-interview/code-output.html) — 变量、循环、defer、闭包的执行结果（面试官最爱考的「这段代码输出什么」）
+
+## 工程实战（代码质量）
+
+> 整理自 [go-practical-tips](https://github.com/honlu/go-practical-tips)，和面试题互补的「怎么写好 Go 代码」维度。
+
+- [错误处理](/notes/golang/practical/error-handling.html) — 错误定义、%w 包装、errors.Join、单点错误处理
+- [Context 正确使用](/notes/golang/practical/context.html) — 取消/超时、WithoutCancel、goroutine 生命周期
+- [并发与同步](/notes/golang/practical/concurrency.html) — 信号量、singleflight、errgroup、sync.Pool
+- [性能优化](/notes/golang/practical/performance.html) — 切片预分配、字符串拼接、内存分配

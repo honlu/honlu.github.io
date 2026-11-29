@@ -88,6 +88,10 @@ export default defineConfig({
             { text: 'GC', link: '/notes/golang/go-interview/gc' },
             { text: '实现原理', link: '/notes/golang/go-interview/internals' },
             { text: '代码输出题', link: '/notes/golang/go-interview/code-output' },
+            { text: '实战:错误处理', link: '/notes/golang/practical/error-handling' },
+            { text: '实战:Context', link: '/notes/golang/practical/context' },
+            { text: '实战:并发同步', link: '/notes/golang/practical/concurrency' },
+            { text: '实战:性能优化', link: '/notes/golang/practical/performance' },
           ],
         },
         {
