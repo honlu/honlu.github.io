@@ -54,4 +54,5 @@ next: false
 - [具身智能入门：从 VLM 到 VLN 与 VLA](/notes/ai/embodied-ai-foundations.html) - 感知-规划-行动闭环、导航与操作、动作表示与模仿/强化学习
 - [VLA 模型与机器人学习实战](/notes/ai/vla-robot-learning.html) - 轨迹数据、动作归一化、行为克隆、动作分块与OpenVLA/π0
 - [Diffusion Policy 与 World Model](/notes/ai/diffusion-policy-world-model.html) - 多模态动作生成、潜在世界模型、想象规划与安全控制
+- [机器人仿真与评估实战](/notes/ai/robot-simulation-evaluation.html) - ManiSkill/Isaac/LIBERO选型、域随机化、基准评估与Sim-to-Real
 
