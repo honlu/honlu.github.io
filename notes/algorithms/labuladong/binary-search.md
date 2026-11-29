@@ -32,7 +32,12 @@ summary: 二分查找的统一模板：明确区间定义、注意边界细节�
 
 由于 while 的退出条件是 `left == right + 1`，所以当 `target` 比 `nums` 中所有元素都大时，会存在以下情况使得索引越界：
 
-![img](https://gitee.com/labuladong/fucking-algorithm/raw/master/pictures/%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE/2.jpg)
+```text
+当 target 大于数组中的所有元素：
+  left 最终会等于 len(nums)，此时访问 nums[left] 会越界。
+因此返回前必须同时检查：
+  left < len(nums) 且 nums[left] == target
+```
 
 因此，最后返回结果的代码应该检查越界情况：
 

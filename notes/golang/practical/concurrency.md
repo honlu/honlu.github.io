@@ -7,6 +7,8 @@ summary: Go 并发同步实战：chan struct{} 信号、缓冲 channel 信号量
 ---
 > 整理自 [go-practical-tips](https://github.com/honlu/go-practical-tips) 的并发与同步篇，覆盖 goroutine 协作的实用模式。
 
+# Go 实战技巧：并发与同步
+
 ## 并发与同步
 
 ---

@@ -7,6 +7,8 @@ summary: Go 性能优化实战：切片预分配、字符串拼接、内存分�
 ---
 > 整理自 [go-practical-tips](https://github.com/honlu/go-practical-tips) 的性能篇，聚焦日常编码中的性能细节。
 
+# Go 实战技巧：性能优化
+
 ## 性能
 
 ### 预分配切片容量以提升性能

@@ -7,7 +7,9 @@ summary: Go 错误处理最佳实践：错误定义时机、fmt.Errorf 与 %w �
 ---
 > 整理自 [go-practical-tips](https://github.com/honlu/go-practical-tips) 的错误处理篇，聚焦「怎么写出干净、可维护的 Go 错误处理代码」。
 
---- 
+# Go 实战技巧：错误处理
+
+## 技巧列表
 
 ### 仅在客户端需要时定义错误（`var ErrXXX = errors.New`）
 

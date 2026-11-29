@@ -7,6 +7,8 @@ summary: Go Context 最佳实践：避免滥用 Background、WithoutCancel/After
 ---
 > 整理自 [go-practical-tips](https://github.com/honlu/go-practical-tips) 的 Context 篇，讲透 Go 并发中 Context 的正确用法与常见坑。
 
+# Go 实战技巧：Context 正确使用
+
 ## Context
 
 ### 1. 为了goroutines更可靠，避免使用context.Background()

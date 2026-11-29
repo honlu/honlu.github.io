@@ -195,4 +195,4 @@ func main() {
 
 ------
 
-#### 来源[Go 语言笔试面试题(实现原理) | 极客面试 | 极客兔兔 (geektutu.com)](https://geektutu.com/post/qa-golang-2.html)
+来源：[Go 语言笔试面试题(实现原理) | 极客面试 | 极客兔兔 (geektutu.com)](https://geektutu.com/post/qa-golang-2.html)

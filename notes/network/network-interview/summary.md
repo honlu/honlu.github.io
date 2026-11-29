@@ -7,7 +7,9 @@ summary: 计算机网络知识总结，参考小林 coding 图解网络系列。
 ---
 > 计算机网络知识总结，参考小林 coding 图解网络系列。
 
-# 开篇碎碎念
+# 计算机网络总结
+
+## 内容说明
 
 整理自 *Go-Interview* 仓库的 计算机网络 模块，分上下两篇覆盖 OSI/TCP/IP 各层协议、HTTP/HTTPS、DNS、CDN 等高频考点，附带小林 coding 的总结。
 

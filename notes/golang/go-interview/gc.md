@@ -7,12 +7,14 @@ summary: Go 垃圾回收面试题，覆盖 GC 算法演进、三色标记法、S
 ---
 > Go 垃圾回收面试题，覆盖 GC 算法演进、三色标记法、STW、GC 调优等。
 
-# 开篇碎碎念
+# Go GC 面试题
+
+## 内容说明
 
 整理自 *Go-Interview* 仓库的 Go并发 模块，重点是 goroutine / channel / sync 包 / GC 这四大块。每道题尽量附上「答案」和「代码示例」，建议按顺序阅读，先建立心智模型，再回头刷面试题。
 
 > 适合人群：刚学完 GMP 模型、准备 Go 高级岗位面试的同学。
-# **GC 的认识**
+## **GC 的认识**
 
 ## **1. 什么是 GC，有什么作用？**
 
@@ -333,7 +335,7 @@ Percentage of the requests served within a certain time (ms)  50%     68  66%   
 
 ------
 
-# **GC 的历史及演进** 
+## **GC 的历史及演进** 
 
 ## **16. Go 历史各个版本在 GC 方面的改进？**
 
@@ -508,10 +510,10 @@ $ go test -bench=BenchmarkGCLargeGs -run=^$ -count=5 -v . | tee 4.txt$ benchstat
 
 这种情况通常发生于峰值流量后，大量 goroutine 由于任务等待被休眠，从而运行时不断创建新的 goroutine，旧的 goroutine 由于休眠未被销毁且得不到复用，导致 GC 需要扫描的执行栈越来越多，进而完成 GC 所需的时间越来越长。一个解决办法是使用 goroutine 池来限制创建的 goroutine 数量。
 
-# **总结**
+## **总结**
 
 GC 是一个复杂的系统工程，本文讨论的二十个问题尽管已经展现了一个相对全面的 Go GC。但它们仍然只是 GC 这一宏观问题的一些较为重要的部分，还有非常多的细枝末节、研究进展无法在有限的篇幅内完整讨论。
 
 从 Go 诞生之初，Go 团队就一直在对 GC 的表现进行实验与优化，但仍然有诸多未解决的问题，我们不妨对 GC 未来的改进拭目以待。
 
-### 来源：[Go GC 20 问 (qq.com)](https://mp.weixin.qq.com/s/o2oMMh0PF5ZSoYD0XOBY2Q)
+来源：[Go GC 20 问 (qq.com)](https://mp.weixin.qq.com/s/o2oMMh0PF5ZSoYD0XOBY2Q)

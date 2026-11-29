@@ -7,12 +7,14 @@ summary: Go 基础类面试题，围绕 Slice / Map / Channel / goroutine 四大
 ---
 > Go 基础类面试题，围绕 Slice / Map / Channel / goroutine 四大类型的常见疑问。
 
-# 开篇碎碎念
+# Go 数据类型面试题
+
+## 内容说明
 
 整理自 *Go-Interview* 仓库的 Go基础 模块，目的是把网上常见的 Go 基础面试题按主题归类，方便复习和检索。每道题都尽量保留答案原文，并在题号前加上分类前缀（如「变量与作用域」「Slice 底层」「Map 原理」），便于查漏补缺。
 
 > 适合人群：刚学完 Go 基础语法、准备找 Go 后端岗位面试的同学。
-# go基础类
+## go基础类
 
 ### 1. go优势
 
