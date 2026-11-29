@@ -18,9 +18,9 @@ summary: 面试导向的题单精选：CodeTop 公司高频题与剑指 Offer �
 
 [CodeTop](https://codetop.cc/) 按公司统计面试出题频率，是「面哪家刷哪家」的神器。
 
-当前覆盖：字节跳动高频（LC146 LRU、LC3 无重复字符最长子串、LC31 下一个排列等）。
+当前覆盖：字节跳动高频（LC146 LRU、LC3 无重复字符最长子串、LC31 下一个排列等，均已在 Hot100 篇有详细题解）。
 
-> 🚧 字节高频题解整理中
+> 📌 CodeTop 字节已录 3 题，后续按[复刷体系](/notes/algorithms/interview/methodology.html)持续补充。题解优先看 Hot100 对应专题。
 
 ## 剑指 Offer
 
@@ -28,7 +28,7 @@ summary: 面试导向的题单精选：CodeTop 公司高频题与剑指 Offer �
 - v0：旧版题号（部分题目 LeetCode 已下架）
 - v1：Interview 75 / LCR 新题号体系（进行中）
 
-> 🚧 精选题解整理中，优先覆盖与 Hot100 不重复的题目
+> 📌 未来计划：精选与 Hot100 不重复的题目整理。大部分剑指 Offer 题已被 Hot100 覆盖。
 
 ## 面试刷题路线建议
 
