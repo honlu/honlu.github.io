@@ -103,7 +103,7 @@ func fib(n int) int {
 }
 func helper(memo []int, n int) int {
     // base case
-    if n  PS：关于最优子结构的问题，后文 [动态规划答疑篇](https://labuladong.gitee.io/algo/3/23/68/) 还会再举例探讨。
+    if n  PS：关于最优子结构的问题，后文 [动态规划答疑篇](https://labuladong.online/algo/3/23/68/) 还会再举例探讨。
 
 那么，既然知道了这是个动态规划问题，就要思考**如何列出正确的状态转移方程**？
 
@@ -138,11 +138,11 @@ func min(x, y int) int {
 
 至此，状态转移方程其实已经完成了，以上算法已经是暴力解法了，以上代码的数学形式就是状态转移方程：
 
-[![img](https://labuladong.gitee.io/algo/images/%e5%8a%a8%e6%80%81%e8%a7%84%e5%88%92%e8%af%a6%e8%a7%a3%e8%bf%9b%e9%98%b6/coin.png)](https://labuladong.gitee.io/algo/images/动态规划详解进阶/coin.png)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 至此，这个问题其实就解决了，只不过需要消除一下重叠子问题，比如 `amount = 11, coins = {1,2,5}` 时画出递归树看看：
 
-[![img](https://labuladong.gitee.io/algo/images/%e5%8a%a8%e6%80%81%e8%a7%84%e5%88%92%e8%af%a6%e8%a7%a3%e8%bf%9b%e9%98%b6/5.jpg)](https://labuladong.gitee.io/algo/images/动态规划详解进阶/5.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 **递归算法的时间复杂度分析：子问题总数 x 每个子问题的时间**。
 

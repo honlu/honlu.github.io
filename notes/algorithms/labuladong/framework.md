@@ -14,7 +14,7 @@ summary: 数组、链表、二叉树的通用遍历框架，建立「刷题套�
 > 适合人群：想要形成算法解题套路、不再死记硬背题解的同学。
 ## 1、学习算法和刷题的框架思维
 
-https://labuladong.gitee.io/algo
+https://labuladong.online/algo
 
 https://www.runoob.com/go/go-concurrent.html
 
@@ -147,7 +147,7 @@ func traverse(root *TreeNode){
 
 这是我这刷题一年的亲身体会，下图是去年十月份的提交截图：
 
-[![img](https://labuladong.gitee.io/algo/images/others/leetcode.jpeg)](https://labuladong.gitee.io/algo/images/others/leetcode.jpeg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 公众号文章的阅读数据显示，大部分人对数据结构相关的算法文章不感兴趣，而是更关心动规回溯分治等等技巧。为什么要先刷二叉树呢，**因为二叉树是最容易培养框架思维的，而且大部分算法技巧，本质上都是树的遍历问题**。
 
@@ -234,7 +234,7 @@ func buildTree(preorder []int, inorder []int) *TreeNode {
 
 在后面的**“2 动态规划解题套路框架”**中，会说过凑零钱问题，暴力解法就是遍历一棵 N 叉树：
 
-[![img](https://labuladong.gitee.io/algo/images/%e5%8a%a8%e6%80%81%e8%a7%84%e5%88%92%e8%af%a6%e8%a7%a3%e8%bf%9b%e9%98%b6/5.jpg)](https://labuladong.gitee.io/algo/images/动态规划详解进阶/5.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 ```go
 // 以下为伪码
@@ -283,7 +283,7 @@ func dp(n int){
 
 比如排列组合问题吧，本质上全排列就是在遍历下面这棵树，到叶子节点的路径就是一个全排列：Leetcode 46 全排列 中等
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/1.jpg)](https://labuladong.gitee.io/algo/images/backtracking/1.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 全排列算法的主要代码如下：
 
@@ -327,7 +327,7 @@ N 叉树的遍历框架，找出来了吧？你说，树这种结构重不重要
 
 但是，你要是心中没有框架，那么你根本无法解题，给了你答案，你也不会发现这就是个树的遍历问题。
 
-这种思维是很重要的， [动态规划详解](https://labuladong.gitee.io/algo/3/23/66/)中总结的找状态转移方程的几步流程，有时候按照流程写出解法，说实话我自己都不知道为啥是对的，反正它就是对了。。。
+这种思维是很重要的， [动态规划详解](https://labuladong.online/algo/3/23/66/)中总结的找状态转移方程的几步流程，有时候按照流程写出解法，说实话我自己都不知道为啥是对的，反正它就是对了。。。
 
 **这就是框架的力量，能够保证你在快睡着的时候，依然能写出正确的程序；就算你啥都不会，都能比别人高一个级别**。
 

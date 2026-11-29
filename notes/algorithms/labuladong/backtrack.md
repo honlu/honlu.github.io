@@ -65,13 +65,13 @@ func backTrack(路径，选择列表){
 
 其实这就是回溯算法，我们高中无师自通就会用，或者有的同学直接画出如下这棵回溯树：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/1.jpg)](https://labuladong.gitee.io/algo/images/backtracking/1.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 只要从根遍历这棵树，记录路径上的数字，其实就是所有的全排列。**我们不妨把这棵树称为回溯算法的「决策树」**。
 
 **为啥说这是决策树呢，因为你在每个节点上其实都在做决策**。比如说你站在下图的红色节点上：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/2.jpg)](https://labuladong.gitee.io/algo/images/backtracking/2.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 你现在就在做决策，可以选择 1 那条树枝，也可以选择 3 那条树枝。为啥只能在 1 和 3 之中选择呢？因为 2 这个树枝在你身后，这个选择你之前做过了，而全排列是不允许重复使用数字的。
 
@@ -79,11 +79,11 @@ func backTrack(路径，选择列表){
 
 如果明白了这几个名词，**可以把「路径」和「选择」列表作为决策树上每个节点的属性**，比如下图列出了几个节点的属性：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/3.jpg)](https://labuladong.gitee.io/algo/images/backtracking/3.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 **我们定义的 `backtrack` 函数其实就像一个指针，在这棵树上游走，同时要正确维护每个节点的属性，每当走到树的底层，其「路径」就是一个全排列**。
 
-再进一步，如何遍历一棵树？这个应该不难吧。回忆一下之前 [学习数据结构的框架思维](https://labuladong.gitee.io/algo/1/2/) 写过，各种搜索问题其实都是树的遍历问题，而多叉树的遍历框架就是这样：
+再进一步，如何遍历一棵树？这个应该不难吧。回忆一下之前 [学习数据结构的框架思维](https://labuladong.online/algo/1/2/) 写过，各种搜索问题其实都是树的遍历问题，而多叉树的遍历框架就是这样：
 
 ```go
 // 伪码
@@ -98,13 +98,13 @@ func traverse(root *TreeNode){
 
 而所谓的前序遍历和后序遍历，他们只是两个很有用的时间点，我给你画张图你就明白了：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/4.jpg)](https://labuladong.gitee.io/algo/images/backtracking/4.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 **前序遍历的代码在进入某一个节点之前的那个时间点执行，后序遍历代码在离开某个节点之后的那个时间点执行**。
 
 回想我们刚才说的，「路径」和「选择」是每个节点的属性，函数在树上游走要正确维护节点的属性，那么就要在这两个特殊时间点搞点动作：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/5.jpg)](https://labuladong.gitee.io/algo/images/backtracking/5.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 现在，你是否理解了回溯算法的这段核心框架？
 
@@ -160,7 +160,7 @@ func solveNQueens(n int) [][]string {
 
 函数 `backtrack` 依然像个在决策树上游走的指针，通过 `row` 和 `col` 就可以表示函数遍历到的位置，通过 `isValid` 函数可以将不符合条件的情况剪枝：
 
-[![img](https://labuladong.gitee.io/algo/images/backtracking/7.jpg)](https://labuladong.gitee.io/algo/images/backtracking/7.jpg)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 如果直接给你这么一大段解法代码，可能是懵逼的。但是现在明白了回溯算法的框架套路，还有啥难理解的呢？无非是改改做选择的方式，排除不合法选择的方式而已，只要框架存于心，你面对的只剩下小问题了。
 

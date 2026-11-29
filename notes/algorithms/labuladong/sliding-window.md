@@ -14,7 +14,7 @@ summary: 滑动窗口的核心是「如何扩张 / 收缩窗口」，最小覆�
 > 适合人群：想要形成算法解题套路、不再死记硬背题解的同学。
 ## 7、滑动窗口算法框架
 
-**前情提示：Go语言学习者。本文参考https://labuladong.gitee.io/algo，代码自己参考抒写，若有不妥之处，感谢指正**
+**前情提示：Go语言学习者。本文参考https://labuladong.online/algo，代码自己参考抒写，若有不妥之处，感谢指正**
 
 **关于golang算法文章，为了便于下载和整理，都已开源放在：**
 
@@ -35,7 +35,7 @@ summary: 滑动窗口的核心是「如何扩张 / 收缩窗口」，最小覆�
 
 鉴于前文 [二分搜索框架详解] 的那首《二分搜索升天词》很受好评，并在民间广为流传，成为安睡助眠的一剂良方，今天在滑动窗口算法框架中，我再次编写一首小诗来歌颂滑动窗口算法的伟大：
 
-[![img](https://labuladong.gitee.io/algo/images/slidingwindow/poem.png)](https://labuladong.gitee.io/algo/images/slidingwindow/poem.png)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 关于双指针的快慢指针和左右指针的用法，可以参见前文 **双指针技巧套路框架**，本文就解决一类最难掌握的双指针技巧：滑动窗口技巧。总结出一套框架，可以保你闭着眼睛都能写出正确的解法。
 
@@ -60,7 +60,7 @@ for right  PS：使用 Java 的读者要尤其警惕语言特性的陷阱。Java
 
 LeetCode 567 题，Permutation in String，难度 Medium：
 
-[![img](https://labuladong.gitee.io/algo/images/slidingwindow/title2.png)](https://labuladong.gitee.io/algo/images/slidingwindow/title2.png)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 注意哦，输入的 `s1` 是可以包含重复字符的，所以这个题难度不小。
 
@@ -107,7 +107,7 @@ func checkInclusion(t string, s string) bool{
 
 这是 LeetCode 第 438 题，Find All Anagrams in a String，难度 Medium：
 
-[![img](https://labuladong.gitee.io/algo/images/slidingwindow/title3.png)](https://labuladong.gitee.io/algo/images/slidingwindow/title3.png)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 呵呵，这个所谓的字母异位词，不就是排列吗，搞个高端的说法就能糊弄人了吗？**相当于，输入一个串 `S`，一个串 `T`，找到 `S` 中所有 `T` 的排列，返回它们的起始索引**。
 
@@ -145,7 +145,7 @@ func findAnagrams(s string, t string) []int{
 
 这是 LeetCode 第 3 题，Longest Substring Without Repeating Characters，难度 Medium：
 
-[![img](https://labuladong.gitee.io/algo/images/slidingwindow/title4.png)](https://labuladong.gitee.io/algo/images/slidingwindow/title4.png)
+> 📷 *示意图（原图床 labuladong.gitee.io 已失效，图片无法显示）*
 
 这个题终于有了点新意，不是一套框架就出答案，不过反而更简单了，稍微改一改框架就行了：
 
