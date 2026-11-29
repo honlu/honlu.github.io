@@ -219,6 +219,7 @@ export default defineConfig({
             { text: '多模态与 VLM 入门', link: '/notes/ai/vlm-foundations' },
             { text: '多模态模型选型实战', link: '/notes/ai/vlm-in-practice' },
             { text: '多模态 RAG', link: '/notes/ai/multimodal-rag' },
+            { text: '多模态 Agent', link: '/notes/ai/multimodal-agent' },
           ],
         },
         {

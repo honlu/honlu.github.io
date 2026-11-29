@@ -47,4 +47,5 @@ next: false
 - [多模态模型与 VLM 入门](/notes/ai/vlm-foundations.html) - 视觉编码器、跨模态对齐、CLIP/LLaVA 架构与图文问答实战
 - [主流多模态模型选型与实战](/notes/ai/vlm-in-practice.html) - Qwen-VL/LLaVA/云端API、OCR与表格文档处理
 - [多模态 RAG：图片、表格与 PDF 问答](/notes/ai/multimodal-rag.html) - 文档结构保留、文本/视觉双路检索、来源定位与评估
+- [多模态 Agent：视觉理解与工具执行](/notes/ai/multimodal-agent.html) - GUI观察-动作循环、结构化工具、人工确认与安全评估
 
