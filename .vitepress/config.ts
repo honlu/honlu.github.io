@@ -112,6 +112,7 @@ export default defineConfig({
             { text: 'Prompt Engineering 实战', link: '/notes/ai/prompt-engineering' },
             { text: 'Function Calling 与 Agent', link: '/notes/ai/function-calling' },
             { text: 'LoRA 微调实战', link: '/notes/ai/lora-finetuning' },
+            { text: '模型量化与推理加速', link: '/notes/ai/quantization-inference' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
           ],
         },

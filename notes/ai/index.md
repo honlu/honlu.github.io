@@ -29,6 +29,7 @@ summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记�
 - [Prompt Engineering 实战](/notes/ai/prompt-engineering.html) - 结构化输出、Few-shot、思维链、Prompt 工程化与注入防护
 - [Function Calling 与 Agent 工具调用](/notes/ai/function-calling.html) - 工具调用原理、ReAct 模式、多步 Agent、MCP 协议
 - [LoRA 微调实战](/notes/ai/lora-finetuning.html) - 低秩适配原理、QLoRA 显存优化、数据准备、训练调参与部署
+- [模型量化与推理加速](/notes/ai/quantization-inference.html) - INT4/NF4 量化、GGUF、vLLM 连续批处理、Ollama 本地部署
 
 ### 第二阶段：语音链路模型
 
