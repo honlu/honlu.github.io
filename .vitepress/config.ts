@@ -118,6 +118,7 @@ export default defineConfig({
             { text: 'Transformer 架构精讲', link: '/notes/ai/transformer' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
             { text: 'TTS 语音合成选型', link: '/notes/ai/tts' },
+            { text: '语音交互流水线实战', link: '/notes/ai/voice-pipeline' },
           ],
         },
       ],
