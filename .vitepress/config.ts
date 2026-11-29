@@ -57,11 +57,13 @@ export default defineConfig({
         {
           text: 'Algorithms',
           items: [
-            { text: '代码随想录', link: '/notes/algorithms/code_caprice/' },
-            { text: 'LC27 移除元素', link: '/notes/algorithms/code_caprice/LC27' },
-            { text: 'CodeTop', link: '/notes/algorithms/code_top/' },
-            { text: '高频算法', link: '/notes/algorithms/high_frequency/' },
+            { text: '总览与刷题路径', link: '/notes/algorithms/' },
             { text: 'Labuladong 框架', link: '/notes/algorithms/labuladong/' },
+            { text: 'Hot100 专题', link: '/notes/algorithms/hot100/' },
+            { text: '代码随想录专题', link: '/notes/algorithms/code-carl/' },
+            { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
+            { text: 'LRU 缓存', link: '/notes/algorithms/datastruct/lru' },
+            { text: '面试题单', link: '/notes/algorithms/interview/' },
           ],
         },
         {
