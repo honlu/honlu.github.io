@@ -4,7 +4,6 @@ date: 2026-08-31
 category: Golang
 summary: Go 后端面试高频题集合，按主题分类整理。
 ---
-> Go 后端面试高频题集合，按主题分类整理。
 
 # Go 面试题
 
@@ -21,4 +20,3 @@ summary: Go 后端面试高频题集合，按主题分类整理。
 - [Go 并发基础](/notes/golang/go-interview/concurrency)
 - [Go sync 包](/notes/golang/go-interview/sync)
 - [Go GC](/notes/golang/go-interview/gc)
-

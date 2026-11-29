@@ -102,7 +102,6 @@ export default defineConfig({
           text: '手写基础',
           collapsed: true,
           items: [
-            { text: '手写基础概览', link: '/notes/algorithms/datastruct/' },
             { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
             { text: 'LRU 缓存', link: '/notes/algorithms/datastruct/lru' },
           ],
@@ -127,7 +126,6 @@ export default defineConfig({
           text: '面试题集',
           collapsed: false,
           items: [
-            { text: '面试题集概览', link: '/notes/golang/go-interview/' },
             { text: '基础语法(上)', link: '/notes/golang/go-interview/syntax-1' },
             { text: '基础语法(下)', link: '/notes/golang/go-interview/syntax-2' },
             { text: '数据类型', link: '/notes/golang/go-interview/types' },
@@ -143,7 +141,6 @@ export default defineConfig({
           text: '工程实战',
           collapsed: false,
           items: [
-            { text: '实战技巧概览', link: '/notes/golang/practical/' },
             { text: '错误处理', link: '/notes/golang/practical/error-handling' },
             { text: 'Context', link: '/notes/golang/practical/context' },
             { text: '并发同步', link: '/notes/golang/practical/concurrency' },
@@ -156,11 +153,9 @@ export default defineConfig({
           text: 'Database',
           items: [
             { text: 'DB 概览', link: '/notes/database/' },
-            { text: 'MySQL 概览', link: '/notes/database/mysql/' },
             { text: 'MySQL 基础/锁/事务', link: '/notes/database/mysql/fundamentals' },
             { text: 'MySQL 索引18问', link: '/notes/database/mysql/index-18' },
             { text: 'MySQL 常问', link: '/notes/database/mysql/qa' },
-            { text: 'Redis 概览', link: '/notes/database/redis/' },
             { text: 'Redis 面试题', link: '/notes/database/redis/redis' },
           ],
         },
@@ -170,7 +165,6 @@ export default defineConfig({
           text: 'Network',
           items: [
             { text: 'Network 概览', link: '/notes/network/' },
-            { text: '网络面试题概览', link: '/notes/network/network-interview/' },
             { text: '网络面试题(上)', link: '/notes/network/network-interview/network-1' },
             { text: '网络面试题(下)', link: '/notes/network/network-interview/network-2' },
             { text: '网络总结(小林coding)', link: '/notes/network/network-interview/summary' },
@@ -183,7 +177,6 @@ export default defineConfig({
           items: [
             { text: 'OS 概览', link: '/notes/os/' },
             { text: '进程与线程', link: '/notes/os/process' },
-            { text: '操作系统面试题概览', link: '/notes/os/os-interview/' },
             { text: '操作系统面试题', link: '/notes/os/os-interview/os' },
           ],
         },
