@@ -41,3 +41,8 @@ next: false
 - [TTS 语音合成选型与实战](/notes/ai/tts.html) - Edge-TTS / CosyVoice / Fish-Speech 对比、声音克隆、流式合成
 - [语音交互流水线实战](/notes/ai/voice-pipeline.html) - VAD 端点检测、流式管道、打断机制、延迟优化全链路
 - [端到端语音大模型](/notes/ai/speech-llm.html) - Qwen-Omni、Realtime API、全双工对话与级联方案取舍
+
+### 第三阶段：通用多模态模型
+
+- [多模态模型与 VLM 入门](/notes/ai/vlm-foundations.html) - 视觉编码器、跨模态对齐、CLIP/LLaVA 架构与图文问答实战
+

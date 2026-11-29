@@ -213,6 +213,13 @@ export default defineConfig({
           ],
         },
         {
+          text: '多模态模型',
+          collapsed: false,
+          items: [
+            { text: '多模态与 VLM 入门', link: '/notes/ai/vlm-foundations' },
+          ],
+        },
+        {
           text: '语音链路',
           collapsed: false,
           items: [
