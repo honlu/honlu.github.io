@@ -25,7 +25,7 @@ summary: LeetCode Hot100 按题型的精选题解，Go 实现，含模板与易�
 | 07 | [链表](/notes/algorithms/hot100/07-linked-list.html) | 14 | ✅ 已完成 |
 | 08 | [二叉树](/notes/algorithms/hot100/08-binary-tree.html) | 15 | ✅ 已完成 |
 | 09 | 图论 | 4 | 🚧 待整理 |
-| 10 | 回溯 | 8 | 🚧 待整理 |
+| 10 | [回溯](/notes/algorithms/hot100/10-backtrack.html) | 8 | ✅ 已完成 |
 | 11 | 二分查找 | 6 | 🚧 待整理 |
 | 12 | 栈 | 5 | 🚧 待整理 |
 | 13 | 堆 | 3 | 🚧 待整理 |
