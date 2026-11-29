@@ -45,4 +45,5 @@ next: false
 ### 第三阶段：通用多模态模型
 
 - [多模态模型与 VLM 入门](/notes/ai/vlm-foundations.html) - 视觉编码器、跨模态对齐、CLIP/LLaVA 架构与图文问答实战
+- [主流多模态模型选型与实战](/notes/ai/vlm-in-practice.html) - Qwen-VL/LLaVA/云端API、OCR与表格文档处理
 

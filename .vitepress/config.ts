@@ -217,6 +217,7 @@ export default defineConfig({
           collapsed: false,
           items: [
             { text: '多模态与 VLM 入门', link: '/notes/ai/vlm-foundations' },
+            { text: '多模态模型选型实战', link: '/notes/ai/vlm-in-practice' },
           ],
         },
         {
