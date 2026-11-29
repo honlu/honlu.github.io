@@ -27,9 +27,9 @@ summary: LeetCode Hot100 按题型的精选题解，Go 实现，含模板与易�
 | 09 | 图论 | 4 | 🚧 待整理 |
 | 10 | [回溯](/notes/algorithms/hot100/10-backtrack.html) | 8 | ✅ 已完成 |
 | 11 | 二分查找 | 6 | 🚧 待整理 |
-| 12 | 栈 | 5 | 🚧 待整理 |
-| 13 | 堆 | 3 | 🚧 待整理 |
-| 14 | 贪心 | 4 | 🚧 待整理 |
+| 12 | [栈](/notes/algorithms/hot100/12-stack-heap-greedy.html) | 5 | ✅ 已完成 |
+| 13 | [堆](/notes/algorithms/hot100/12-stack-heap-greedy.html) | 3 | ✅ 已完成 |
+| 14 | [贪心](/notes/algorithms/hot100/12-stack-heap-greedy.html) | 4 | ✅ 已完成 |
 | 15 | [动态规划](/notes/algorithms/hot100/15-dp.html) | 10 | ✅ 已完成 |
 | 16 | 多维动态规划 | 5 | 🚧 待整理 |
 | 17 | 技巧 | 5 | 🚧 待整理 |

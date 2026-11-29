@@ -65,6 +65,7 @@ export default defineConfig({
             { text: 'Hot100 链表', link: '/notes/algorithms/hot100/07-linked-list' },
             { text: 'Hot100 二叉树', link: '/notes/algorithms/hot100/08-binary-tree' },
             { text: 'Hot100 回溯', link: '/notes/algorithms/hot100/10-backtrack' },
+            { text: 'Hot100 栈堆贪心', link: '/notes/algorithms/hot100/12-stack-heap-greedy' },
             { text: 'Hot100 动态规划', link: '/notes/algorithms/hot100/15-dp' },
             { text: '代码随想录专题', link: '/notes/algorithms/code-carl/' },
             { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
