@@ -19,6 +19,4 @@ summary: Blog 总入口，按主题分类记录思考、观点与成长。
 - [观点](/blog/perspective/) — 行业观察、技术判断、随想
 - [生活](/blog/life/) — 读书心得、效率工具、生活记录
 
-## 最近更新
-
-- [从零搭一个 Go 全栈项目的几点体会](/blog/tech/go-fullstack-retrospective.html)（2026-11-29）
+> 当前以[笔记](/notes/)为主，Blog 在有真实想法时更新。
