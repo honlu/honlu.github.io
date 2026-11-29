@@ -80,11 +80,14 @@ export default defineConfig({
         {
           text: 'Golang',
           items: [
-            { text: 'Go笔记', link: '/notes/golang/' },
-            { text: 'Go面试题', link: '/notes/golang/go-interview/' },
-            { text: '并发', link: '/notes/golang/concurrency' },
-            { text: '高级', link: '/notes/golang/advanced' },
-            { text: 'runtime', link: '/notes/golang/runtime' },
+            { text: 'Go 总览', link: '/notes/golang/' },
+            { text: '基础语法(上)', link: '/notes/golang/go-interview/syntax-1' },
+            { text: '基础语法(下)', link: '/notes/golang/go-interview/syntax-2' },
+            { text: '并发', link: '/notes/golang/go-interview/concurrency' },
+            { text: 'sync 包', link: '/notes/golang/go-interview/sync' },
+            { text: 'GC', link: '/notes/golang/go-interview/gc' },
+            { text: '实现原理', link: '/notes/golang/go-interview/internals' },
+            { text: '代码输出题', link: '/notes/golang/go-interview/code-output' },
           ],
         },
         {
