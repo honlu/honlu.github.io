@@ -70,6 +70,7 @@ export default defineConfig({
             { text: 'Hot100 图论DP技巧', link: '/notes/algorithms/hot100/09-graph-dp2-misc' },
             { text: 'Hot100 动态规划', link: '/notes/algorithms/hot100/15-dp' },
             { text: '代码随想录专题', link: '/notes/algorithms/code-carl/' },
+            { text: '代码随想录精选', link: '/notes/algorithms/code-carl/selected' },
             { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
             { text: 'LRU 缓存', link: '/notes/algorithms/datastruct/lru' },
             { text: '面试题单', link: '/notes/algorithms/interview/' },
