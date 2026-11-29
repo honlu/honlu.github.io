@@ -113,6 +113,7 @@ export default defineConfig({
             { text: 'Function Calling 与 Agent', link: '/notes/ai/function-calling' },
             { text: 'LoRA 微调实战', link: '/notes/ai/lora-finetuning' },
             { text: '模型量化与推理加速', link: '/notes/ai/quantization-inference' },
+            { text: '本地 LLM 服务搭建', link: '/notes/ai/local-llm-service' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
           ],
         },

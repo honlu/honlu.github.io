@@ -30,6 +30,7 @@ summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记�
 - [Function Calling 与 Agent 工具调用](/notes/ai/function-calling.html) - 工具调用原理、ReAct 模式、多步 Agent、MCP 协议
 - [LoRA 微调实战](/notes/ai/lora-finetuning.html) - 低秩适配原理、QLoRA 显存优化、数据准备、训练调参与部署
 - [模型量化与推理加速](/notes/ai/quantization-inference.html) - INT4/NF4 量化、GGUF、vLLM 连续批处理、Ollama 本地部署
+- [本地 LLM 服务搭建](/notes/ai/local-llm-service.html) - Ollama + Open WebUI + 网关的完整私有 AI 服务架构
 
 ### 第二阶段：语音链路模型
 
