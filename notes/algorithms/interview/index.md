@@ -10,6 +10,10 @@ summary: 面试导向的题单精选：CodeTop 公司高频题与剑指 Offer �
 
 > 面试前的最后冲刺：按公司高频和经典题单集中突破。代码仓：[GoDailycode/problems](https://github.com/honlu/GoDailycode)
 
+## 精选内容
+
+- [面试刷题方法论与复刷体系](/notes/algorithms/interview/methodology.html) ✅ — D0/D1/D3/D7 复刷节奏、CodeTop 使用姿势、口述思路训练、面试现场发挥
+
 ## CodeTop 公司高频
 
 [CodeTop](https://codetop.cc/) 按公司统计面试出题频率，是「面哪家刷哪家」的神器。

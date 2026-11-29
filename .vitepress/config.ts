@@ -74,6 +74,7 @@ export default defineConfig({
             { text: '十大排序', link: '/notes/algorithms/datastruct/sort' },
             { text: 'LRU 缓存', link: '/notes/algorithms/datastruct/lru' },
             { text: '面试题单', link: '/notes/algorithms/interview/' },
+            { text: '面试方法论', link: '/notes/algorithms/interview/methodology' },
           ],
         },
         {
