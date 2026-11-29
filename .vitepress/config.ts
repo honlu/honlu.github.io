@@ -114,6 +114,7 @@ export default defineConfig({
             { text: 'LoRA 微调实战', link: '/notes/ai/lora-finetuning' },
             { text: '模型量化与推理加速', link: '/notes/ai/quantization-inference' },
             { text: '本地 LLM 服务搭建', link: '/notes/ai/local-llm-service' },
+            { text: 'LLM 应用评估体系', link: '/notes/ai/llm-evaluation' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
           ],
         },
