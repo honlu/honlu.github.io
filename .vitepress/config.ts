@@ -117,6 +117,7 @@ export default defineConfig({
             { text: 'LLM 应用评估体系', link: '/notes/ai/llm-evaluation' },
             { text: 'Transformer 架构精讲', link: '/notes/ai/transformer' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
+            { text: 'TTS 语音合成选型', link: '/notes/ai/tts' },
           ],
         },
       ],

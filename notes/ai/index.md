@@ -37,3 +37,4 @@ summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记�
 ### 第二阶段：语音链路模型
 
 - [ASR 语音识别选型](/notes/ai/asr.html) - FunASR / Faster-Whisper / Vosk 怎么选
+- [TTS 语音合成选型与实战](/notes/ai/tts.html) - Edge-TTS / CosyVoice / Fish-Speech 对比、声音克隆、流式合成
