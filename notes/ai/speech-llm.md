@@ -4,6 +4,7 @@ date: 2026-11-29
 category: Notes
 tags: [AI, 语音大模型, Qwen-Omni, Realtime API, Speech-to-Speech, 全双工]
 summary: 端到端语音模型：音频直接进音频出的新范式，Qwen-Omni、GPT Realtime API、全双工对话与级联方案的取舍。
+next: false
 ---
 
 # 端到端语音大模型

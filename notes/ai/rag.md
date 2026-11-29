@@ -4,6 +4,9 @@ date: 2026-11-29
 category: Notes
 tags: [AI, RAG, LLM, Embedding, 向量检索]
 summary: RAG（检索增强生成）完整实践：核心原理、Embedding 选型、向量库对比、检索优化策略与评估体系。
+prev:
+  text: AI / ML 概览
+  link: /notes/ai/
 ---
 
 # RAG 从入门到生产

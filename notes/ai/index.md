@@ -4,6 +4,7 @@ date: 2026-09-21
 category: Notes
 tags: [AI, ML, DL, RL, 概览]
 summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记总入口。
+next: false
 ---
 
 # AI / ML
@@ -36,7 +37,7 @@ summary: 机器学习、深度学习、强化学习及 AI 应用的学习笔记�
 
 ### 第二阶段：语音链路模型
 
-- [ASR 语音识别选型](/notes/ai/asr.html) - FunASR / Faster-Whisper / Vosk 怎么选
+- [ASR 语音识别选型与实战](/notes/ai/asr.html) - FunASR / Faster-Whisper 对比、流式识别、热词优化、幻觉处理
 - [TTS 语音合成选型与实战](/notes/ai/tts.html) - Edge-TTS / CosyVoice / Fish-Speech 对比、声音克隆、流式合成
 - [语音交互流水线实战](/notes/ai/voice-pipeline.html) - VAD 端点检测、流式管道、打断机制、延迟优化全链路
 - [端到端语音大模型](/notes/ai/speech-llm.html) - Qwen-Omni、Realtime API、全双工对话与级联方案取舍

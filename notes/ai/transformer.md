@@ -4,6 +4,7 @@ date: 2026-11-29
 category: Notes
 tags: [AI, Transformer, 注意力机制, 架构, 论文精读]
 summary: Transformer 底层原理：注意力机制手推、自注意力计算、位置编码、Encoder-Decoder 与现代 LLM 架构演进。
+next: false
 ---
 
 # Transformer 架构精讲
