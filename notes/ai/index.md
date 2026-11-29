@@ -49,3 +49,7 @@ next: false
 - [多模态 RAG：图片、表格与 PDF 问答](/notes/ai/multimodal-rag.html) - 文档结构保留、文本/视觉双路检索、来源定位与评估
 - [多模态 Agent：视觉理解与工具执行](/notes/ai/multimodal-agent.html) - GUI观察-动作循环、结构化工具、人工确认与安全评估
 
+### 第四阶段：具身智能模型
+
+- [具身智能入门：从 VLM 到 VLN 与 VLA](/notes/ai/embodied-ai-foundations.html) - 感知-规划-行动闭环、导航与操作、动作表示与模仿/强化学习
+

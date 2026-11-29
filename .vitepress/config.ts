@@ -213,6 +213,13 @@ export default defineConfig({
           ],
         },
         {
+          text: '具身智能',
+          collapsed: false,
+          items: [
+            { text: '具身智能与 VLN/VLA 入门', link: '/notes/ai/embodied-ai-foundations' },
+          ],
+        },
+        {
           text: '多模态模型',
           collapsed: false,
           items: [
