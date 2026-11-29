@@ -108,6 +108,9 @@ export default defineConfig({
           text: 'AI / ML',
           items: [
             { text: '概览', link: '/notes/ai/' },
+            { text: 'RAG 从入门到生产', link: '/notes/ai/rag' },
+            { text: 'Prompt Engineering 实战', link: '/notes/ai/prompt-engineering' },
+            { text: 'Function Calling 与 Agent', link: '/notes/ai/function-calling' },
             { text: 'ASR 语音识别选型', link: '/notes/ai/asr' },
           ],
         },

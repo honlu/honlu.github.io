@@ -4,6 +4,7 @@ date: 2026-09-21
 category: Notes
 tags: [AI, ASR, 语音识别]
 summary: 语音识别开源方案的选型决策：FunASR、Faster-Whisper、Vosk 的适用场景对比。
+next: false
 ---
 
 # ASR 语音识别选型
