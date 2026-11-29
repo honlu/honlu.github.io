@@ -60,6 +60,7 @@ export default defineConfig({
             { text: '总览与刷题路径', link: '/notes/algorithms/' },
             { text: 'Labuladong 框架', link: '/notes/algorithms/labuladong/' },
             { text: 'Hot100 专题', link: '/notes/algorithms/hot100/' },
+            { text: 'Hot100 数组字符串', link: '/notes/algorithms/hot100/01-hash-sliding-window' },
             { text: 'Hot100 双指针', link: '/notes/algorithms/hot100/02-two-pointers' },
             { text: 'Hot100 链表', link: '/notes/algorithms/hot100/07-linked-list' },
             { text: 'Hot100 二叉树', link: '/notes/algorithms/hot100/08-binary-tree' },
