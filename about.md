@@ -36,7 +36,7 @@ date: 2026-08-31
 
 ## 访问统计
 
-<UmamiStats />
+<BusuanziStats />
 
 ## 联系方式
 
