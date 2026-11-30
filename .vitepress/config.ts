@@ -11,6 +11,12 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    ['script', {
+      defer: '',
+      src: 'https://cloud.umami.is/script.js',
+      'data-website-id': '32fbc252-558e-4eaa-8000-68d32950a3b0',
+      'data-auto-track': 'true',
+    }],
     ['meta', { name: 'author', content: 'Andelu' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Andelu的空间' }],
