@@ -51,6 +51,7 @@ export default defineConfig({
         activeMatch: '/blog/',
         items: [
           { text: '技术', link: '/blog/tech/' },
+          { text: '论文精读', link: '/blog/papers/' },
           { text: '职业', link: '/blog/career/' },
           { text: '观点', link: '/blog/perspective/' },
           { text: '生活', link: '/blog/life/' },
@@ -256,6 +257,7 @@ export default defineConfig({
           items: [
             { text: '全部文章', link: '/blog/' },
             { text: '技术', link: '/blog/tech/' },
+            { text: '论文精读', link: '/blog/papers/' },
             { text: '职业', link: '/blog/career/' },
             { text: '观点', link: '/blog/perspective/' },
             { text: '生活', link: '/blog/life/' },
