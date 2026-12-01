@@ -34,9 +34,6 @@ date: 2026-08-31
 - GitHub Actions 自动构建，产物部署到 `gh-pages`
 - 顶部导航栏支持二级下拉，目录按主题分类
 
-## 访问统计
-
-<BusuanziStats />
 
 ## 联系方式
 
