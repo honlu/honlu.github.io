@@ -255,12 +255,39 @@ export default defineConfig({
         {
           text: 'Blog',
           items: [
-            { text: '全部文章', link: '/blog/' },
-            { text: '技术', link: '/blog/tech/' },
-            { text: '论文精读', link: '/blog/papers/' },
-            { text: '职业', link: '/blog/career/' },
-            { text: '观点', link: '/blog/perspective/' },
-            { text: '生活', link: '/blog/life/' },
+            { text: 'Blog 总览', link: '/blog/' },
+          ],
+        },
+        {
+          text: '论文精读',
+          collapsed: false,
+          items: [
+            { text: '精读总览与阅读方法', link: '/blog/papers/' },
+            { text: 'DPR：稠密段落检索', link: '/blog/papers/dpr-dense-passage-retrieval' },
+          ],
+        },
+        {
+          text: '技术',
+          items: [
+            { text: '技术总览', link: '/blog/tech/' },
+          ],
+        },
+        {
+          text: '职业成长',
+          items: [
+            { text: '职业成长总览', link: '/blog/career/' },
+          ],
+        },
+        {
+          text: '观点思考',
+          items: [
+            { text: '观点思考总览', link: '/blog/perspective/' },
+          ],
+        },
+        {
+          text: '生活平衡',
+          items: [
+            { text: '生活平衡总览', link: '/blog/life/' },
           ],
         },
       ],
