@@ -18,6 +18,17 @@ summary: 用三遍阅读法精读 AI 与信息检索领域的核心论文，记�
 
 ## 文章列表
 
+### 编程范式与系统
+
+**Cordis：时空可组合性系列**（arXiv 2026，北大 / DeepSeek-AI）——插件系统与自演化 Agent 框架的动态组合理论，三篇从概念读到工程：
+
+- [上篇：为什么卸载一个插件这么难？](/blog/papers/cordis-1-core-concepts.html) - 时间/空间两个维度，effect 与 coeffect 的大白话解释，可逆效应与响应式依赖
+- [中篇：一堆插件同时装卸，怎么做到互不打扰？](/blog/papers/cordis-2-lifecycle.html) - 观测等价、操作交换性、生命周期状态机，「先摘牌后清场」与异步竞态解法
+- [下篇：从数学到工程——实现、HMR 与架构设计干货](/blog/papers/cordis-3-engineering.html) - Cordis 实现、HMR 事务协议、循环依赖与版本兼容、十条架构原则
+- [番外：200 行 Go 写一个迷你 Cordis](/blog/papers/cordis-4-go-mini.html) - 可运行代码 + 真实输出：可逆效应、依赖快照、先摘牌后清场，附技术栈映射与练手清单
+
+### AI 与信息检索
+
 - [DPR：开放域问答的稠密段落检索](/blog/papers/dpr-dense-passage-retrieval.html) - 双塔 + in-batch negatives，稠密检索首次大幅超越 BM25，RAG 的检索器源头（EMNLP 2020）
 
 ## 计划阅读
