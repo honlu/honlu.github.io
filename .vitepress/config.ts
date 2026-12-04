@@ -264,10 +264,16 @@ export default defineConfig({
           items: [
             { text: '精读总览与阅读方法', link: '/blog/papers/' },
             { text: 'DPR：稠密段落检索', link: '/blog/papers/dpr-dense-passage-retrieval' },
-            { text: 'Cordis 上：核心概念', link: '/blog/papers/cordis-1-core-concepts' },
-            { text: 'Cordis 中：生命周期', link: '/blog/papers/cordis-2-lifecycle' },
-            { text: 'Cordis 下：工程落地', link: '/blog/papers/cordis-3-engineering' },
-            { text: 'Cordis 番外：Go 迷你实现', link: '/blog/papers/cordis-4-go-mini' },
+            {
+              text: 'Cordis：时空可组合性系列',
+              collapsed: true,
+              items: [
+                { text: '上：核心概念', link: '/blog/papers/cordis-1-core-concepts' },
+                { text: '中：生命周期', link: '/blog/papers/cordis-2-lifecycle' },
+                { text: '下：工程落地', link: '/blog/papers/cordis-3-engineering' },
+                { text: '番外：Go 迷你实现', link: '/blog/papers/cordis-4-go-mini' },
+              ],
+            },
           ],
         },
         {
